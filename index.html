@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>노마드빈 UB — 울란바토르 카페 시장 구조 분석 및 양면 구독 전략</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        taiga: '#132A22', taigaLight: '#1D3E33', taigaDeep: '#0D1E18', alabaster: '#F6F8F7',
+        sageBorder: '#DCE3DF', sageTint: '#EBF1EE', pineInk: '#11221C', pineMuted: '#4E635B',
+        sageLeaf: '#2E6F56', seabuckthorn: '#D95D39', steppeGold: '#C9933B', sageText: '#B4CEC3'
+      },
+      fontFamily: {
+        serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+        sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+body{background:#F6F8F7;color:#11221C;font-family:'Pretendard',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.font-editorial{font-family:'Noto Serif KR',serif;letter-spacing:-0.01em}
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:#EBF1EE}
+::-webkit-scrollbar-thumb{background:#9FB5AB;border-radius:9999px}
+input[type="range"]{-webkit-appearance:none;width:100%;height:6px;background:linear-gradient(90deg,#D95D39 var(--p,50%),#DCE3DF var(--p,50%));border-radius:999px;outline:none}
+input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#D95D39;cursor:pointer;border:3px solid #FFFFFF;box-shadow:0 2px 8px rgba(19,42,34,.35)}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#D95D39;cursor:pointer;border:3px solid #FFFFFF}
+.subpage-view{display:none}
+.subpage-view.active-subpage{display:block;animation:pageFade .35s ease-out}
+@keyframes pageFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{background:#FFFFFF;border:1px solid #DCE3DF;border-radius:20px;box-shadow:0 1px 2px rgba(19,42,34,.04),0 8px 24px -12px rgba(19,42,34,.12);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.card-hover:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(19,42,34,.05),0 18px 36px -14px rgba(19,42,34,.22);border-color:#C9D6CF}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#D95D39}
+.kicker::before{content:'';width:22px;height:2px;background:#D95D39;display:inline-block}
+.page-title{font-family:'Noto Serif KR',serif;font-weight:900;line-height:1.22;letter-spacing:-0.02em}
+.lede{border-left:3px solid #C9933B;padding-left:16px}
+.stat-num{font-family:'Noto Serif KR',serif;font-weight:900;letter-spacing:-0.02em;line-height:1}
+.section-label{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#2E6F56}
+.side-page-btn{position:relative;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:12px;color:#B4CEC3;transition:all .18s ease}
+.side-page-btn:hover{background:rgba(29,62,51,.6);color:#FFFFFF}
+.side-page-btn .num{flex-shrink:0;width:30px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;background:rgba(29,62,51,.9);color:#B4CEC3;border:1px solid rgba(46,111,86,.5)}
+.side-page-btn.active{background:#1D3E33;color:#FFFFFF;font-weight:700;box-shadow:inset 3px 0 0 #D95D39}
+.side-page-btn.active .num{background:#D95D39;color:#FFFFFF;border-color:#D95D39}
+.side-page-btn.visited .num{border-color:#C9933B;color:#C9933B}
+.side-page-btn.active.visited .num{color:#FFFFFF}
+table.ed th{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+table.ed tbody tr{transition:background .15s}
+table.ed tbody tr:hover{background:#F6F8F7}
+.grain{background-image:radial-gradient(circle at 18% 12%,rgba(217,93,57,.18),transparent 42%),radial-gradient(circle at 92% 88%,rgba(201,147,59,.16),transparent 40%)}
+.leaflet-container{background:#E6EFEA!important;font-family:'Pretendard',sans-serif!important}
+.leaflet-container a{color:#132A22!important}
+.custom-cafe-marker{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9999px;color:#FFFFFF;font-weight:800;font-size:13px;border:2.5px solid #FFFFFF;box-shadow:0 4px 12px rgba(19,42,34,.38);transition:transform .15s ease}
+.custom-cafe-marker:hover{transform:scale(1.16)}
+.leaflet-popup-content-wrapper{background:#FFFFFF;color:#11221C;border:1px solid #DCE3DF;border-radius:14px;box-shadow:0 10px 25px rgba(19,42,34,.16)}
+.leaflet-popup-tip{background:#FFFFFF}
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+#printReport{display:none}
+#reportModal.print-view{background:#F4F7F5}
+#reportModal.print-view .report-sheet{box-shadow:none;border:1px dashed #C9933B}
+.report-sheet{width:100%;max-width:794px;margin:0 auto;background:#fff;color:#11221C;font-size:11.5px;line-height:1.6;padding:34px 38px;box-shadow:0 6px 24px rgba(19,42,34,.18);border:1px solid #DCE3DF}
+.report-sheet h1{font-family:'Noto Serif KR',serif;font-size:20px;font-weight:800;margin:0 0 4px}
+.report-sheet h2{font-size:13px;font-weight:800;color:#2E6F56;margin:14px 0 6px;border-bottom:1px solid #DCE3DF;padding-bottom:3px}
+.report-sheet table{width:100%;border-collapse:collapse;margin:4px 0}
+.report-sheet th,.report-sheet td{border:1px solid #DCE3DF;padding:4px 6px;text-align:left;vertical-align:top}
+.report-sheet th{background:#EBF1EE}
+@media print{
+  body{background:#FFFFFF}
+  body > *:not(#printReport){display:none!important}
+  #printReport{display:block!important;padding:0 6mm;color:#11221C;font-size:11.5px;line-height:1.6}
+  #printReport h1{font-family:'Noto Serif KR',serif;font-size:20px;margin:0 0 4px}
+  #printReport h2{font-size:13px;color:#2E6F56;margin:14px 0 6px;border-bottom:1px solid #DCE3DF;padding-bottom:3px}
+  #printReport table{width:100%;border-collapse:collapse;margin:4px 0}
+  #printReport th,#printReport td{border:1px solid #DCE3DF;padding:4px 6px;text-align:left}
+  #printReport th{background:#EBF1EE}
+  @page{size:A4;margin:12mm}
+}
+#mapFallback{position:absolute;inset:0;z-index:500;background:#EBF1EE;display:none;flex-direction:column;justify-content:center;padding:20px;border-radius:16px}
+</style>
+</head>
+<body class="selection:bg-seabuckthorn/20 selection:text-pineInk">
+
+<header class="lg:hidden sticky top-0 z-40 bg-taiga text-white px-4 py-3 flex items-center justify-between border-b border-taigaLight">
+  <div>
+    <span class="text-[10px] uppercase tracking-[0.2em] text-seabuckthorn font-bold block">Nomad Bean · Ulaanbaatar</span>
+    <span class="font-editorial font-bold text-base">노마드빈 UB 전략 분석</span>
+  </div>
+  <button id="mobileMenuBtn" class="px-3 py-2 rounded-xl bg-taigaLight text-white border border-sageLeaf text-sm font-semibold">☰ 목차</button>
+</header>
+<div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+<div class="flex min-h-screen">
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-[280px] shrink-0 bg-taiga text-sageText flex flex-col border-r border-taigaLight transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+    <div class="px-5 pt-6 pb-5 border-b border-taigaLight grain">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-seabuckthorn flex items-center justify-center font-editorial font-black text-white text-lg shadow-lg">N</div>
+        <div>
+          <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-seabuckthorn block">Nomad Bean · UB</span>
+          <span class="font-editorial text-[15px] font-bold text-white leading-tight block">카페 시장 구조 분석</span>
+        </div>
+      </div>
+      <p class="text-[11px] text-sageText/85 mt-4 leading-relaxed">
+        청주대학교 경영학과 「인공지능과경영」<br>
+        발표자 <strong class="text-white">온다르마 (Batmonh Undarmaa)</strong>
+      </p>
+    </div>
+    <nav id="sidebarNav" class="flex-1 overflow-y-auto px-3 py-4 space-y-5 text-[12.5px]"></nav>
+    <div class="px-5 py-4 bg-taigaDeep border-t border-taigaLight">
+      <div class="flex items-center justify-between text-[11px] mb-2">
+        <span class="font-bold text-white">열람 진행률</span>
+        <span id="sideProgressText" class="text-steppeGold font-bold">1 / 11</span>
+      </div>
+      <div class="h-1.5 rounded-full bg-taigaLight overflow-hidden">
+        <div id="sideProgressBar" class="h-full bg-gradient-to-r from-seabuckthorn to-steppeGold rounded-full transition-all duration-300" style="width:9%"></div>
+      </div>
+      <p class="text-[10px] text-sageText/70 mt-3">← → 방향키로 페이지를 넘길 수 있습니다.</p>
+    </div>
+  </aside>
+
+  <main class="flex-1 min-w-0 flex flex-col">
+    <div class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-sageBorder">
+      <div class="max-w-6xl mx-auto px-5 lg:px-10 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span id="topChapterBadge" class="text-[11px] font-bold uppercase tracking-[0.16em] text-seabuckthorn">Chapter 0</span>
+          <div id="topPageTitle" class="font-editorial font-bold text-pineInk text-sm truncate mt-0.5">연구 출처 및 양면 문제 정의</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="topSubTabsContainer" class="flex flex-wrap gap-1.5"></div>
+          <button onclick="printSummaryReport()" class="px-3 py-1.5 rounded-lg text-[11px] font-bold bg-seabuckthorn hover:bg-[#C24E2C] text-white transition whitespace-nowrap">🖨️ 요약 보고서 출력</button>
+          <div class="hidden sm:flex items-center gap-1 pl-2 border-l border-sageBorder">
+            <button onclick="stepPage(-1)" class="w-8 h-8 rounded-lg bg-sageTint hover:bg-sageBorder text-pineInk font-bold transition" aria-label="이전">‹</button>
+            <button onclick="stepPage(1)" class="w-8 h-8 rounded-lg bg-taiga hover:bg-sageLeaf text-white font-bold transition" aria-label="다음">›</button>
+          </div>
+        </div>
+      </div>
+      <div class="h-[3px] bg-sageTint"><div id="topProgressBar" class="h-full bg-seabuckthorn transition-all duration-300" style="width:9%"></div></div>
+    </div>
+
+    <div class="max-w-6xl w-full mx-auto px-5 lg:px-10 py-10 flex-1">
+
+      <!-- 0-1 -->
+      <section id="page-0-1" class="subpage-view active-subpage space-y-8">
+        <div class="rounded-3xl bg-taiga text-white p-7 sm:p-10 grain relative overflow-hidden">
+          <span class="kicker">Page 0-1 · Research Origin</span>
+          <h2 class="page-title text-3xl sm:text-[40px] mt-4 max-w-4xl">
+            이 연구는 어디서 시작되었는가?<br>
+            울란바토르 대학생과 카페 사장님의 <span class="text-seabuckthorn">4대 구조적 갈등</span>
+          </h2>
+          <p class="text-sm text-sageText mt-5 max-w-3xl leading-relaxed">
+            몽골 울란바토르 3대 핵심 상권(몽골국립대 대학가 МУИС · 수흐바타르 광장 · 자이승)의 카페 이용 환경을 바탕으로, POS 매출 로그·기온 데이터(정제 84건), 고객 리뷰(60건), 동시구매 네트워크(30쌍) 시뮬레이션 데이터를 결합해 도출했습니다.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8">
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><div class="stat-num text-2xl sm:text-3xl text-white">10,000</div><div class="text-[11px] text-sageText mt-2">MNT · 커피 1잔 평균가 (가정)</div></div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><div class="stat-num text-2xl sm:text-3xl text-seabuckthorn">344,000</div><div class="text-[11px] text-sageText mt-2">MNT · 학생 월 지출 (주 8회)</div></div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><div class="stat-num text-2xl sm:text-3xl text-steppeGold">120,000</div><div class="text-[11px] text-sageText mt-2">MNT · 노마드 패스 월 구독</div></div>
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-4"><div class="stat-num text-2xl sm:text-3xl text-white">70%</div><div class="text-[11px] text-sageText mt-2">14~17시 공석 비율 (가정치)</div></div>
+          </div>
+        </div>
+
+        <!-- 블록 A -->
+        <div class="card p-6 space-y-5">
+          <div>
+            <span class="section-label" style="color:#D95D39">Background A · Winter Study-Space Paradox</span>
+            <h3 class="font-editorial text-lg font-bold text-pineInk mt-1">혹한기 학습 공간 갈등과 카페 비피크 공석의 역설</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-[12.5px]">
+            <div class="rounded-2xl border border-sageBorder bg-alabaster p-5 space-y-3">
+              <div class="flex items-center gap-2"><span class="text-xl">🥶</span><strong class="text-pineInk">카드 1 · 혹한기 환경 압박</strong></div>
+              <ul class="space-y-2 text-pineMuted">
+                <li><strong class="text-pineInk stat-num text-base">-25°C ~ -35°C</strong><br>실외 활동 제한 → 실내 공간 필수</li>
+                <li><strong class="text-pineInk">따뜻한 공간</strong><br>장시간 과제 수행에 필수</li>
+                <li><strong class="text-pineInk">인프라 한계</strong><br>Wi-Fi 지연 · 콘센트 부족</li>
+              </ul>
+            </div>
+            <div class="rounded-2xl border border-dashed border-steppeGold bg-[#FFFCF6] p-5 space-y-3 font-mono">
+              <div class="flex items-center gap-2 font-sans"><span class="text-xl">🧾</span><strong class="text-pineInk">카드 2 · 학생 지출 영수증 (월 기준)</strong></div>
+              <div class="space-y-1.5 text-pineMuted text-[12px]">
+                <div class="flex justify-between"><span>커피 1잔 평균 단가</span><strong class="text-pineInk">10,000 MNT</strong></div>
+                <div class="flex justify-between"><span>× 주 8회 방문 (주간)</span><strong class="text-pineInk">80,000 MNT</strong></div>
+                <div class="flex justify-between"><span>× 4.3주</span><span></span></div>
+                <div class="border-t border-dashed border-steppeGold pt-2 flex justify-between text-[13px]"><span class="font-bold text-pineInk">월 합계</span><strong class="text-seabuckthorn">344,000 MNT</strong></div>
+              </div>
+              <p class="font-sans text-[11.5px] text-pineMuted">반복 방문으로 대학생 <strong class="text-pineInk">고정비 과부하</strong></p>
+            </div>
+            <div class="rounded-2xl border border-sageBorder bg-alabaster p-5 space-y-3">
+              <div class="flex items-center gap-2"><span class="text-xl">⏱️</span><strong class="text-pineInk">카드 3 · 카페 시간대 불균형</strong></div>
+              <ul class="space-y-2 text-pineMuted">
+                <li><strong class="text-seabuckthorn">좌석 폭주</strong><br>점심(12~14시) · 퇴근(17:30~19:30)</li>
+                <li><strong class="text-pineInk stat-num text-base">공석 70%</strong> <span class="text-[10px] text-[#8F631E]">(가정치)</span><br>오후 비피크(14:00~17:00)</li>
+                <li><strong class="text-pineInk">24시간 단독 운영 한계</strong><br>심야 난방·인건비 적자</li>
+              </ul>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-taiga text-white px-5 py-4 text-[13.5px] font-bold leading-relaxed">
+            💡 학생의 월 <span class="text-seabuckthorn">344,000 MNT</span> 지출 부담과 카페의 오후 14~17시 <span class="text-seabuckthorn">공석 70%</span>를 동시에 해결하는 상생 모델 <span class="text-steppeGold">'노마드빈 UB'</span> 탄생
+          </div>
+          <p class="text-[10.5px] text-pineMuted">출처: 몽골 국가통계청(1212.mn), Qmenu 현지 메뉴 가격, WeatherSpark 기후 통계, OpenStreetMap 실존 매장 데이터 · 매출·체류 수치는 교육용 가상 시뮬레이션 데이터</p>
+        </div>
+
+        <!-- 블록 B -->
+        <div class="card p-6 space-y-5">
+          <div>
+            <span class="section-label" style="color:#8F631E">Background B · Süütei Tsai × Café Rhythm</span>
+            <h3 class="font-editorial text-lg font-bold text-pineInk mt-1">전통 '수테차' 문화 위에 더해진 현대 커피·카페 리듬</h3>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] gap-3 items-stretch text-[12.5px]">
+            <div class="rounded-2xl border border-sageBorder bg-[#FBF3E6] p-5 space-y-2.5">
+              <strong class="text-pineInk block">🫖 전통 차 문화 · 수테차</strong>
+              <div><strong class="text-pineInk">상시 음용</strong><span class="text-pineMuted block">보온과 수분 보충 중심</span></div>
+              <div><strong class="text-pineInk">일상 공간</strong><span class="text-pineMuted block">가정·가족 중심 차 문화</span></div>
+              <div><strong class="text-pineInk">온음료 선호</strong><span class="text-pineMuted block">혹한기 체온 유지 필수</span></div>
+            </div>
+            <div class="hidden md:flex items-center text-steppeGold text-xl font-bold">→</div>
+            <div class="rounded-2xl border-2 border-steppeGold bg-white p-5 space-y-2.5">
+              <strong class="text-[#8F631E] block">🌉 변화의 3대 동력 · Bridge</strong>
+              <div class="text-pineMuted"><strong class="text-pineInk">①</strong> 울란바토르 도시화 및 대학가·오피스 형성</div>
+              <div class="text-pineMuted"><strong class="text-pineInk">②</strong> 학업·과제 집중을 위한 카페인 수요 급증</div>
+              <div class="text-pineMuted"><strong class="text-pineInk">③</strong> 노트북 작업·팀플 모임 공간(카페) 선호</div>
+            </div>
+            <div class="hidden md:flex items-center text-steppeGold text-xl font-bold">→</div>
+            <div class="rounded-2xl bg-taiga text-white p-5 space-y-2.5">
+              <strong class="text-steppeGold block">☕ 현대 카페 라이프스타일</strong>
+              <div><strong>공존 메뉴</strong><span class="text-sageText block">커피 + 차차르간 차 (A등급 1위 480,000 MNT)</span></div>
+              <div><strong>체류 증가</strong><span class="text-sageText block">혹한기 평균 116.0분 (일반 겨울 60.1분 대비 +93.0%)</span></div>
+              <div><strong>소비 확대</strong><span class="text-sageText block">객단가 16,200 → 24,705 MNT (+52.5%)</span></div>
+            </div>
+          </div>
+          <blockquote class="rounded-2xl border-l-4 border-l-steppeGold bg-alabaster px-5 py-4 font-editorial text-[14px] text-pineInk leading-relaxed">
+            "몽골인은 전통 차를 버리지 않았습니다. 따뜻한 차 문화 위에 현대의 학습·업무 리듬을 더했기에, 노마드빈 UB는 커피와 로컬 차를 함께 품습니다."
+          </blockquote>
+          <p class="text-[10.5px] text-pineMuted">출처: 몽골 국가통계청(1212.mn), Qmenu, WeatherSpark, OpenStreetMap, TasteAtlas 차 문화 아카이브 · 비교 기준: 일반 겨울(-24°C 이상) vs 혹한기(-25°C 이하), 정제 84건(교육용 가상 데이터)</p>
+        </div>
+
+        <div class="card p-6 flex flex-col md:flex-row gap-5">
+          <div class="shrink-0 w-12 h-12 rounded-2xl bg-sageTint flex items-center justify-center text-xl">📌</div>
+          <div class="space-y-2">
+            <span class="section-label">데이터 출처 및 가정 근거 · Data Provenance</span>
+            <p class="text-sm text-pineInk leading-relaxed"><strong>① 지리 인프라 및 가정 시세:</strong> 울란바토르 카페 6곳의 위치를 참고했으며, 운영시간(08:00~23:00)·피크타임·Wi-Fi·콘센트 수치와 평균 음료 단가(<strong>10,000 MNT</strong>)는 시나리오용 가정치입니다.</p>
+            <p class="text-sm text-pineInk leading-relaxed"><strong>② 정량 검증 데이터(3종):</strong> 겨울 기온(−12°C~−34°C)과 MNT 단가(9,000~16,000 MNT)를 반영한 <strong>정제 거래 84건(154개 · 1,735,000 MNT) · 리뷰 60건 · 동시구매 30쌍(1,161회)</strong> 시뮬레이션 모델</p>
+          </div>
+        </div>
+
+        <div class="card p-6 flex flex-col md:flex-row gap-5 border-l-4 border-l-steppeGold">
+          <div class="shrink-0 w-12 h-12 rounded-2xl bg-[#FBF3E6] flex items-center justify-center text-xl">🫖</div>
+          <div class="space-y-3">
+            <span class="section-label" style="color:#8F631E">문화적 배경 · From Süütei Tsai to Café</span>
+            <h3 class="font-editorial text-base font-bold text-pineInk">수테차(Сүүтэй цай) 문화 위에 자리 잡은 울란바토르의 현대 카페</h3>
+            <p class="text-[13px] text-pineMuted leading-relaxed">유목 생활에서 이어진 몽골의 <strong>수테차(우유차)</strong>는 게르에서 손님을 맞고 따뜻한 차를 나누며 오래 머무는 환대 문화입니다. 수도권 인구 집중과 <strong>도시화</strong>, 대학·오피스 중심의 <strong>학업·업무 리듬</strong>이 더해지면서 그 역할을 도심 카페가 이어받았습니다. 특히 비타민이 풍부한 비술나무 열매로 만든 <strong>차차르간 차</strong>는 "전통적인 따뜻함"과 "현대적인 카페 메뉴"를 잇는 상징 음료가 되었습니다.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[12px]">
+              <div class="rounded-xl bg-alabaster border border-sageBorder p-3"><strong class="text-pineInk block">① 전통</strong><span class="text-pineMuted">수테차 · 나누며 머무는 환대</span></div>
+              <div class="rounded-xl bg-alabaster border border-sageBorder p-3"><strong class="text-pineInk block">② 도시화</strong><span class="text-pineMuted">학업·업무 리듬 + 혹한기 실내 수요</span></div>
+              <div class="rounded-xl bg-sageTint border border-sageBorder p-3"><strong class="text-sageLeaf block">③ 현대 카페</strong><span class="text-pineMuted">차차르간 차 A등급 1위 · 480,000 MNT (27.7%)</span></div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="card p-6 flex flex-col md:flex-row gap-5 border-l-4 border-l-steppeGold">
+          <div class="shrink-0 w-12 h-12 rounded-2xl bg-[#FBF3E6] flex items-center justify-center text-xl">☕</div>
+          <div class="space-y-3">
+            <span class="section-label" style="color:#8F631E">연구 배경 · Why Coffee Shops Now?</span>
+            <h3 class="font-editorial text-base font-bold text-pineInk">왜 최근 커피숍을 더 찾고, 전통 차 소비는 상대적으로 줄었는가?</h3>
+            <p class="text-[13px] text-pineMuted leading-relaxed"><strong>수테차</strong> 같은 전통 차는 주로 <strong>가정·전통·가족 중심</strong>의 맥락에서 마십니다. 그런데 최근 <strong>도시화</strong>와 함께 <strong>학업, 노트북 작업, 모임</strong>, 그리고 <strong>겨울철 따뜻한 실내에 머물려는 수요</strong>가 늘면서 집 밖에서 차·커피를 마시는 공간으로 커피숍 이용이 넓어졌습니다.</p>
+            <p class="text-[13px] text-pineMuted leading-relaxed">즉 전통 차 문화가 <strong>사라진 것이 아닙니다.</strong> <strong>'외부 체류 공간 + 빠른 각성·휴식 + 현대적 메뉴'</strong>를 원하는 생활 리듬 변화 속에서 커피와 <strong>차차르간 차</strong> 같은 현대적인 따뜻한 음료 수요가 전통 차와 <strong>함께 자리 잡은 것</strong>입니다.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[12px]">
+              <div class="rounded-xl bg-alabaster border border-sageBorder p-3"><strong class="text-pineInk block">🏠 전통 차</strong><span class="text-pineMuted">가정·가족 중심 · 집 안에서 마심</span></div>
+              <div class="rounded-xl bg-alabaster border border-sageBorder p-3"><strong class="text-pineInk block">🏙️ 생활 리듬 변화</strong><span class="text-pineMuted">학업·노트북 작업·모임·혹한기 실내 체류</span></div>
+              <div class="rounded-xl bg-sageTint border border-sageBorder p-3"><strong class="text-sageLeaf block">☕ 공존</strong><span class="text-pineMuted">커피 + 차차르간 차 · 체류 공간 + 각성·휴식</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="chip bg-seabuckthorn/15 text-seabuckthorn">수요자 관점 · 대학생</span>
+              <span class="text-xs text-pineMuted font-semibold">주 8회 카페 공부 학생</span>
+            </div>
+            <div class="card card-hover p-6">
+              <div class="flex items-start gap-4">
+                <span class="stat-num text-4xl text-seabuckthorn/30">01</span>
+                <div>
+                  <h3 class="font-editorial text-base font-bold text-pineInk">매일 반복되는 음료 지출 (월 344,000 MNT 부담)</h3>
+                  <p class="text-[13px] text-pineMuted leading-relaxed mt-2">긴 겨울(−25°C ~ −35°C) 동안 도서관 외에 따뜻하게 공부할 공간이 부족해 주 평균 8회 카페를 방문합니다. 1잔당 평균 <strong>10,000 MNT</strong> 기준 주당 <strong>80,000 MNT</strong>, 월(4.3주) 약 <strong>344,000 MNT</strong>의 고정비가 발생합니다.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card card-hover p-6">
+              <div class="flex items-start gap-4">
+                <span class="stat-num text-4xl text-seabuckthorn/30">02</span>
+                <div>
+                  <h3 class="font-editorial text-base font-bold text-pineInk">Wi-Fi 끊김 및 콘센트 부족</h3>
+                  <p class="text-[13px] text-pineMuted leading-relaxed mt-2">동시 접속자가 몰리면 <strong>Wi-Fi가 끊겨 영상 강의·과제 제출에 차질(R052, R049)</strong>이 생기고, 노트북 충전용 콘센트가 부족해(R041, R037) 학업 집중력이 떨어집니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="chip bg-sageLeaf/15 text-sageLeaf">공급자 관점 · 카페 사장님</span>
+              <span class="text-xs text-pineMuted font-semibold">운영시간 08:00~23:00</span>
+            </div>
+            <div class="card card-hover p-6">
+              <div class="flex items-start gap-4">
+                <span class="stat-num text-4xl text-sageLeaf/30">03</span>
+                <div>
+                  <h3 class="font-editorial text-base font-bold text-pineInk">오후 비피크(14:00~17:00) 좌석 공석 손실</h3>
+                  <p class="text-[13px] text-pineMuted leading-relaxed mt-2"><strong>점심(12:00~14:00)과 퇴근(17:30~19:30)</strong> 피크타임에는 자리가 없는 반면, <strong>오후 14:00~17:00에는 좌석의 약 70%가 비어 있다고 가정</strong>하면 임대료·난방비 대비 매출 효율이 급락합니다.</p>
+                </div>
+              </div>
+            </div>
+            <div class="card card-hover p-6">
+              <div class="flex items-start gap-4">
+                <span class="stat-num text-4xl text-sageLeaf/30">04</span>
+                <div>
+                  <h3 class="font-editorial text-base font-bold text-pineInk">저단가 장기 점유 및 동절기 냉음료 부진</h3>
+                  <p class="text-[13px] text-pineMuted leading-relaxed mt-2">음료 1잔으로 장시간 좌석을 점유하면 피크타임 회전을 막습니다. 또한 겨울철 냉음료 2종(아이스 스무디·콜드 레모네이드)은 <strong>매출 비중 5.2%, 혹한기 판매 0건</strong>으로 재고 비효율이 누적됩니다.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 0-2 -->
+      <section id="page-0-2" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 0-2 · Answer First</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">핵심 결론: <span class="text-seabuckthorn">월 120,000 MNT 비피크 구독 패스</span>로<br class="hidden sm:inline">학생은 월 224,000 MNT를 절약하고, 카페는 오후 공석을 수익화한다</h2>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="card card-hover p-6 border-t-4 border-t-sageLeaf">
+            <span class="section-label">결론 01 · 혹한기 역발상 수요</span>
+            <div class="stat-num text-4xl text-pineInk mt-4">+67.7%</div>
+            <div class="text-xs text-pineMuted mt-1">혹한기 매출 증가</div>
+            <p class="text-[13px] text-pineMuted mt-4 leading-relaxed">−25°C 이하 혹한기 매출은 <strong>648,000 → 1,087,000 MNT</strong>, 평균 체류시간은 <strong>60.1분 → 116.0분</strong>, 객단가는 <strong>16,200 → 24,705 MNT(+52.5%)</strong>로 늘었고, <strong>차차르간 차+베이커리 비중은 74.3%</strong>입니다.</p>
+          </div>
+          <div class="card card-hover p-6 border-t-4 border-t-steppeGold">
+            <span class="section-label" style="color:#8F631E">결론 02 · 5단계 시간대 &amp; 야간 스위치</span>
+            <div class="stat-num text-4xl text-pineInk mt-4">14~17시</div>
+            <div class="text-xs text-pineMuted mt-1">비피크 집중</div>
+            <p class="text-[13px] text-pineMuted mt-4 leading-relaxed">24시간 운영 대신 <strong>08:00~23:00 5단계 시간 분할</strong>과 <strong>시험기간 3개 카페 순환 02:00 연장</strong>으로 인건비 부담을 줄이면서 학생과 사장님의 니즈를 함께 충족합니다.</p>
+          </div>
+          <div class="card card-hover p-6 border-t-4 border-t-seabuckthorn">
+            <span class="section-label" style="color:#D95D39">결론 03 · 전용 Wi-Fi &amp; 신뢰</span>
+            <div class="stat-num text-4xl text-seabuckthorn mt-4">224,000</div>
+            <div class="text-xs text-pineMuted mt-1">MNT / 월 절약 (주 8회 · 10,000 MNT 기준)</div>
+            <p class="text-[13px] text-pineMuted mt-4 leading-relaxed">패스 구독자 전용 <strong>대역폭 분리 Wi-Fi</strong>로 끊김(R052)을 해결하고, <strong>원클릭 즉시 해지(R023 해결)</strong>로 구독 신뢰를 확보합니다.</p>
+          </div>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="px-6 py-5 bg-taiga text-white flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-editorial text-lg font-bold">Before vs After — 양면 가치 비교표</h3>
+            <span class="chip bg-seabuckthorn text-white">1잔 = 10,000 MNT 기준</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="ed w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-sageTint text-pineInk border-b border-sageBorder">
+                  <th class="py-3.5 px-5 font-bold w-36">참여 주체</th>
+                  <th class="py-3.5 px-5 font-bold text-seabuckthorn">도입 전 · Before</th>
+                  <th class="py-3.5 px-5 font-bold text-sageLeaf">도입 후 · Nomad Pass</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-sageBorder">
+                <tr>
+                  <td class="py-5 px-5 align-top"><div class="text-2xl">🎓</div><div class="font-editorial font-bold mt-1">대학생</div><div class="text-[11px] text-pineMuted">Student</div></td>
+                  <td class="py-5 px-5 align-top text-pineMuted space-y-2 text-[13px]">
+                    <p>주 8회 방문 시 주당 <strong class="text-pineInk">80,000 MNT</strong>, 월 약 <strong class="text-pineInk">344,000 MNT</strong> 지출 부담</p>
+                    <p>오래 앉아 있으면 눈치가 보이고, <strong class="text-pineInk">Wi-Fi가 자주 끊김</strong></p>
+                    <p>시험기간 밤늦게 따뜻하게 공부할 심야 공간 부족</p>
+                  </td>
+                  <td class="py-5 px-5 align-top bg-sageTint/40 space-y-2 text-[13px]">
+                    <p>✓ 월 <strong>120,000 MNT</strong> 정액 구독으로 매월 <strong class="text-sageLeaf">224,000 MNT 순절약</strong></p>
+                    <p>✓ 전용 <strong>고속 Wi-Fi 서브채널</strong> &amp; 인증 콘센트 좌석 보장</p>
+                    <p>✓ 시험기간 대학가 3개 카페 순환 <strong>새벽 02:00 연장 스터디존</strong></p>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="py-5 px-5 align-top"><div class="text-2xl">☕</div><div class="font-editorial font-bold mt-1">카페 사장님</div><div class="text-[11px] text-pineMuted">Cafe Owner</div></td>
+                  <td class="py-5 px-5 align-top text-pineMuted space-y-2 text-[13px]">
+                    <p>오후 <strong class="text-pineInk">14:00~17:00</strong> 좌석 공석으로 고정비 대비 매출 하락</p>
+                    <p>음료 1잔만 주문하고 장시간 점유해 피크 좌석 병목</p>
+                    <p>동절기 냉음료 2종 매출 비중 5.2%, 혹한기 판매 0건</p>
+                  </td>
+                  <td class="py-5 px-5 align-top bg-sageTint/40 space-y-2 text-[13px]">
+                    <p>✓ 비피크(14~17시) 좌석 가동률 <strong class="text-sageLeaf">+15%p 목표</strong> 및 고정 구독 배분 수익</p>
+                    <p>✓ <strong>차차르간 차 + 크루아상 번들(142회)</strong>로 1인당 객단가 상승</p>
+                    <p>✓ 08:00~23:00 5단계 시간 분할로 인건비 최적화</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1-1 -->
+      <section id="page-1-1" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 1-1 · 5-Stage Daily Operation</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">운영 시간(08:00~23:00)의 5단계 전략 분할과<br class="hidden sm:inline">시험기간 야간 02:00 순환 연장 운영</h2>
+          <p class="lede text-sm text-pineMuted leading-relaxed max-w-4xl">단일 카페의 24시간 영업은 야간 인건비·난방비 부담으로 비현실적입니다. 평상시에는 <strong>08:00~23:00을 5개 전략 슬롯</strong>으로 나누어 피크와 비피크 수요를 분리하고, 시험기간에는 대학가 3개 카페가 요일별로 순환하며 <strong>새벽 02:00까지 연장 운영</strong>합니다.</p>
+        </header>
+
+        <div class="card p-6">
+          <h3 class="font-editorial text-lg font-bold text-pineInk mb-5">① 평상시 5단계 타임라인 (08:00 – 23:00)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div class="rounded-2xl p-4 bg-alabaster border border-sageBorder">
+              <div class="text-[11px] font-bold text-pineMuted">1단계 · 08:00–12:00</div>
+              <div class="h-1.5 rounded-full bg-[#9FB5AB] my-3"></div>
+              <h4 class="font-bold text-sm text-pineInk">오전 출근 &amp; 모닝 고객</h4>
+              <p class="text-xs text-pineMuted mt-1.5 leading-relaxed">출근길 직장인 및 오전 공강 대학생 중심의 테이크아웃·모닝 세트 운영</p>
+            </div>
+            <div class="rounded-2xl p-4 bg-[#FDF6F4] border border-seabuckthorn/30">
+              <div class="text-[11px] font-bold text-seabuckthorn">2단계 · 12:00–14:00</div>
+              <div class="h-1.5 rounded-full bg-seabuckthorn my-3"></div>
+              <h4 class="font-bold text-sm text-seabuckthorn">점심 피크</h4>
+              <p class="text-xs text-pineMuted mt-1.5 leading-relaxed">일반 고객 좌석 회전율 보호를 위해 패스 좌석 제한</p>
+            </div>
+            <div class="rounded-2xl p-4 bg-sageTint border-2 border-sageLeaf relative">
+              <span class="absolute -top-2.5 right-3 chip bg-sageLeaf text-white">핵심 공략</span>
+              <div class="text-[11px] font-bold text-sageLeaf">3단계 · 14:00–17:00</div>
+              <div class="h-1.5 rounded-full bg-sageLeaf my-3"></div>
+              <h4 class="font-bold text-sm text-sageLeaf">오후 비피크 집중 공략</h4>
+              <p class="text-xs text-pineInk mt-1.5 leading-relaxed">좌석이 비는 시간. <strong>노마드 패스 학생 + 차차르간 차·베이커리 번들</strong> 매출 극대화</p>
+            </div>
+            <div class="rounded-2xl p-4 bg-[#FDF6F4] border border-seabuckthorn/30">
+              <div class="text-[11px] font-bold text-seabuckthorn">4단계 · 17:30–19:30</div>
+              <div class="h-1.5 rounded-full bg-seabuckthorn my-3"></div>
+              <h4 class="font-bold text-sm text-seabuckthorn">퇴근 피크</h4>
+              <p class="text-xs text-pineMuted mt-1.5 leading-relaxed">퇴근길 직장인·저녁 약속 고객 집중. 일반 고객 회전율 우선</p>
+            </div>
+            <div class="rounded-2xl p-4 bg-sageTint border-2 border-sageLeaf relative">
+              <span class="absolute -top-2.5 right-3 chip bg-taiga text-white">패스 시간</span>
+              <div class="text-[11px] font-bold text-pineInk">5단계 · 19:30–23:00</div>
+              <div class="h-1.5 rounded-full bg-taiga my-3"></div>
+              <h4 class="font-bold text-sm text-pineInk">야간 스터디</h4>
+              <p class="text-xs text-pineInk mt-1.5 leading-relaxed">과제·팀플·자격증 학습 집중. 전용 Wi-Fi 및 콘센트 좌석 풀가동</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="font-editorial text-lg font-bold text-pineInk">시간대별 방문 수요(건) vs 평균 체류시간(분)</h3>
+              <p class="text-xs text-pineMuted mt-1">점심·퇴근 피크 집중 vs 오후(14~17시) 유휴 좌석 구간 · <strong>가정치(2단계 POS 시간 데이터 연동 예정)</strong></p>
+            </div>
+            <span class="chip bg-steppeGold/20 text-[#8F631E]">가정치 시나리오</span>
+          </div>
+          <div id="chartHourlyBottleneck" class="w-full h-[340px]"></div>
+        </div>
+
+        <div class="card p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="section-label" style="color:#D95D39">Exam Period Rotating Shift Network</span>
+              <h3 class="font-editorial text-lg font-bold text-pineInk mt-1">② 시험기간: 대학가 3개 카페 순환 02:00 연장 운영</h3>
+            </div>
+            <span class="chip bg-taiga text-white">24시간 대신 02:00 순환</span>
+          </div>
+          <p class="text-[13px] text-pineMuted leading-relaxed">개별 카페의 심야 적자를 막기 위해 3개 제휴 카페가 요일별 당번제로 <strong>23:00 이후 02:00까지 3시간 연장 영업</strong>을 분담합니다. 학생들은 앱에서 오늘의 당번 카페를 확인하고 좌석을 예약합니다.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl p-5 bg-alabaster border border-sageBorder">
+              <span class="chip bg-seabuckthorn/15 text-seabuckthorn">월 · 수 · 금</span>
+              <h4 class="font-bold text-sm text-pineInk mt-3">Caffé Bene — МУИС салбар</h4>
+              <p class="text-xs text-pineMuted mt-1.5">몽골국립대 정문 인근 · 대형 스터디 테이블 &amp; 밤샘 비타민 차 세트</p>
+            </div>
+            <div class="rounded-2xl p-5 bg-alabaster border border-sageBorder">
+              <span class="chip bg-sageLeaf/15 text-sageLeaf">화 · 목</span>
+              <h4 class="font-bold text-sm text-pineInk mt-3">Ubean Coffee House</h4>
+              <p class="text-xs text-pineMuted mt-1.5">대학가 스터디존 · 전용 Wi-Fi 및 멀티탭 완비 좌석 야간 개방</p>
+            </div>
+            <div class="rounded-2xl p-5 bg-alabaster border border-sageBorder">
+              <span class="chip bg-steppeGold/20 text-[#8F631E]">토 · 일</span>
+              <h4 class="font-bold text-sm text-pineInk mt-3">Jack's Coffee — Зайсан салбар</h4>
+              <p class="text-xs text-pineMuted mt-1.5">자이승 거주 대학생 대상 주말 시험 대비 야간 집중 스터디존</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1-2 -->
+      <section id="page-1-2" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 1-2 · Extreme Cold Impact</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">영하 25°C 이하 혹한기, 매출은 +67.7% 늘고<br class="hidden sm:inline">체류시간(+93.0%)과 객단가(+52.5%)가 동반 급증한다</h2>
+          <p class="lede text-sm text-pineMuted">원본 90건에서 결측·중복·이상치 6건을 제외하고 표기 오류 5건을 수정한 <strong>84건 유효 데이터(총매출 1,735,000 MNT · 154개)</strong>의 기온 구간별 검산 결과입니다. 상관계수: 기온–매출 <strong>r = −0.41</strong>, 기온–체류시간 <strong>r = −0.80</strong> → <strong>가설 1 채택</strong></p>
+        </header>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card p-5"><div class="text-[11px] text-pineMuted font-semibold">혹한기 총매출</div><div class="stat-num text-2xl text-pineInk mt-2">1,087,000</div><div class="text-[11px] text-sageLeaf font-bold mt-1.5">▲ 67.7% (MNT)</div></div>
+          <div class="card p-5"><div class="text-[11px] text-pineMuted font-semibold">평균 객단가</div><div class="stat-num text-2xl text-seabuckthorn mt-2">24,705</div><div class="text-[11px] text-sageLeaf font-bold mt-1.5">▲ 52.5% (MNT)</div></div>
+          <div class="card p-5"><div class="text-[11px] text-pineMuted font-semibold">평균 체류시간</div><div class="stat-num text-2xl text-pineInk mt-2">116.0분</div><div class="text-[11px] text-sageLeaf font-bold mt-1.5">▲ 93.0% (+55.9분)</div></div>
+          <div class="card p-5"><div class="text-[11px] text-pineMuted font-semibold">차+베이커리 비중</div><div class="stat-num text-2xl text-pineInk mt-2">74.3%</div><div class="text-[11px] text-sageLeaf font-bold mt-1.5">▲ 33.9%p</div></div>
+        </div>
+
+        <div class="card p-6"><div id="chartWeatherSales" class="w-full h-[330px]"></div></div>
+
+        <div class="card overflow-hidden">
+          <div class="px-6 py-4 border-b border-sageBorder font-editorial font-bold text-pineInk">기온 구간별 핵심 지표 비교 (84건 · MNT)</div>
+          <div class="overflow-x-auto">
+            <table class="ed w-full text-left border-collapse text-[13px]">
+              <thead><tr class="bg-sageTint text-pineInk"><th class="py-3 px-5">지표</th><th class="py-3 px-5">일반 겨울 (−24°C 이상)</th><th class="py-3 px-5">혹한기 (−25°C 이하)</th><th class="py-3 px-5">합계 / 변화폭</th></tr></thead>
+              <tbody class="divide-y divide-sageBorder">
+                <tr><td class="py-3 px-5 font-bold">거래 건수</td><td class="py-3 px-5">40건</td><td class="py-3 px-5">44건</td><td class="py-3 px-5 font-bold text-sageLeaf">총 84건 (+10.0%)</td></tr>
+                <tr><td class="py-3 px-5 font-bold">총매출액 (판매수량)</td><td class="py-3 px-5">648,000 MNT (58개)</td><td class="py-3 px-5 font-bold">1,087,000 MNT (96개)</td><td class="py-3 px-5 font-bold text-sageLeaf">1,735,000 MNT · 154개 (+67.7%)</td></tr>
+                <tr><td class="py-3 px-5 font-bold">평균 객단가 (AOV)</td><td class="py-3 px-5">16,200 MNT</td><td class="py-3 px-5 font-bold text-seabuckthorn">24,705 MNT</td><td class="py-3 px-5 font-bold text-seabuckthorn">+8,505 MNT (+52.5%)</td></tr>
+                <tr><td class="py-3 px-5 font-bold">평균 체류시간</td><td class="py-3 px-5">60.1분</td><td class="py-3 px-5 font-bold">116.0분</td><td class="py-3 px-5 font-bold text-sageLeaf">+55.9분 (+93.0%)</td></tr>
+                <tr><td class="py-3 px-5 font-bold">차차르간 차+베이커리 비중</td><td class="py-3 px-5">262,000 MNT (40.4%)</td><td class="py-3 px-5 font-bold">808,000 MNT (74.3%)</td><td class="py-3 px-5 font-bold text-sageLeaf">1,070,000 MNT (+33.9%p)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card overflow-hidden">
+          <div class="px-6 py-4 border-b border-sageBorder flex flex-wrap items-center justify-between gap-2">
+            <span class="font-editorial font-bold text-pineInk">데이터 정제 검증 로그 (90건 → 84건)</span>
+            <span class="chip bg-sageLeaf/15 text-sageLeaf">오류 6건 제외 · 표기 5건 표준화</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="ed w-full text-left border-collapse text-[13px]">
+              <thead><tr class="bg-sageTint text-pineInk"><th class="py-3 px-5">구분</th><th class="py-3 px-5">건수</th><th class="py-3 px-5">해당 ID</th><th class="py-3 px-5">처리 내역</th></tr></thead>
+              <tbody class="divide-y divide-sageBorder">
+                <tr><td class="py-3 px-5 font-bold text-seabuckthorn">결측치 제외</td><td class="py-3 px-5">−3건</td><td class="py-3 px-5 font-mono text-xs">T017, T049, T065</td><td class="py-3 px-5 text-pineMuted">메뉴명(T017), 단가(T049), 수량(T065) 누락 행 제외</td></tr>
+                <tr><td class="py-3 px-5 font-bold text-seabuckthorn">중복 제외</td><td class="py-3 px-5">−2건</td><td class="py-3 px-5 font-mono text-xs">T011, T033</td><td class="py-3 px-5 text-pineMuted">T011(=T010), T033(=T032) 완전 중복 행 제거, 최초 건 유지</td></tr>
+                <tr><td class="py-3 px-5 font-bold text-seabuckthorn">이상치 제외</td><td class="py-3 px-5">−1건</td><td class="py-3 px-5 font-mono text-xs">T081</td><td class="py-3 px-5 text-pineMuted">수량 150개 입력 오류 제외 (정상 범주 1~3개)</td></tr>
+                <tr><td class="py-3 px-5 font-bold text-[#8F631E]">포맷 통일</td><td class="py-3 px-5">5건 유지</td><td class="py-3 px-5 font-mono text-xs">T006, T044 / T023, T055, T076</td><td class="py-3 px-5 text-pineMuted">단가 '9000mnt' → 9000 (2건), 날짜 '2026.01.13' 등 → YYYY-MM-DD (3건)</td></tr>
+                <tr class="bg-sageTint/50"><td class="py-3 px-5 font-bold">최종</td><td class="py-3 px-5 font-bold">84건</td><td class="py-3 px-5">—</td><td class="py-3 px-5 font-bold">총 154개 · 1,735,000 MNT</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-1 -->
+      <section id="page-2-1" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 2-1 · ABC Menu Pareto</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">겨울 매출 기여 5.2%의 냉음료 2종(C등급)은 단종하고,<br class="hidden sm:inline">A등급 4종(80.9%)에 재고와 번들을 집중한다</h2>
+          <p class="lede text-sm text-pineMuted">등급 기준: 직전 누적비중 70% 미만 A / 90% 미만 B / 그 이상 C · 총매출 1,735,000 MNT → <strong>가설 2 채택</strong></p>
+        </header>
+        <div class="card p-6"><div id="chartAbcPareto" class="w-full h-[360px]"></div></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="card card-hover p-6 border-t-4 border-t-sageLeaf">
+            <span class="chip bg-sageLeaf/15 text-sageLeaf">A등급 주력 4종 · 80.9%</span>
+            <h4 class="font-editorial text-base font-bold text-pineInk mt-4">차차르간 차 · 허니케이크 중심</h4>
+            <p class="text-[13px] text-pineMuted mt-2 leading-relaxed">차차르간 차(480,000 MNT, 27.7%), 허니케이크(350,000 MNT, 20.2%), 아메리카노(333,000 MNT, 19.2%), 크루아상(240,000 MNT, 13.8%, 직전 누적 67.0%)이 전체 매출의 80.9%를 차지합니다.</p>
+          </div>
+          <div class="card card-hover p-6 border-t-4 border-t-steppeGold">
+            <span class="chip bg-steppeGold/20 text-[#8F631E]">B등급 전략 유지 · 13.9%</span>
+            <h4 class="font-editorial text-base font-bold text-pineInk mt-4">카페라떼 · 카푸치노</h4>
+            <p class="text-[13px] text-pineMuted mt-2 leading-relaxed">카페라떼(132,000 MNT, 7.6%)와 카푸치노(110,000 MNT, 6.3%)는 원두·우유를 공용화해 원가를 낮추고, 비피크 시간대 프로모션에 활용합니다.</p>
+          </div>
+          <div class="card card-hover p-6 border-t-4 border-t-seabuckthorn">
+            <span class="chip bg-seabuckthorn/15 text-seabuckthorn">C등급 겨울 단종 · 5.2%</span>
+            <h4 class="font-editorial text-base font-bold text-seabuckthorn mt-4">아이스 스무디 · 콜드 레모네이드</h4>
+            <p class="text-[13px] text-pineMuted mt-2 leading-relaxed">아이스 스무디(64,000 MNT, 3.7%)와 콜드 레모네이드(26,000 MNT, 1.5%)는 <strong>혹한기 판매 0건</strong>입니다. 동절기에는 단종하고 <strong>따뜻한 레몬차·핫 과일차</strong>로 개편합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2-2 -->
+      <section id="page-2-2" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 2-2 · VOC Sentiment &amp; Irony</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">리뷰 60건 문맥 분석: 별점 5점 뒤에 숨겨진<br class="hidden sm:inline">반어법 불만 4건 발굴</h2>
+        </header>
+        <div class="card p-6">
+          <div class="flex h-3 rounded-full overflow-hidden mb-6">
+            <div class="bg-sageLeaf" style="width:50%"></div>
+            <div class="bg-seabuckthorn" style="width:30%"></div>
+            <div class="bg-[#9FB5AB]" style="width:13.3%"></div>
+            <div class="bg-steppeGold" style="width:6.7%"></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">
+            <div><div class="flex items-center gap-2 text-xs font-bold text-sageLeaf"><span class="w-2.5 h-2.5 rounded-full bg-sageLeaf"></span>긍정</div><div class="stat-num text-2xl mt-2">30건 <span class="text-sm text-pineMuted">50.0%</span></div><div class="text-[11px] text-pineMuted mt-1">평균 별점 4.70점</div></div>
+            <div><div class="flex items-center gap-2 text-xs font-bold text-seabuckthorn"><span class="w-2.5 h-2.5 rounded-full bg-seabuckthorn"></span>부정 (일반 14 + 반어법 4)</div><div class="stat-num text-2xl mt-2 text-seabuckthorn">18건 <span class="text-sm text-pineMuted">30.0%</span></div><div class="text-[11px] text-pineMuted mt-1">일반 1.71점 · 반어법 5.00점</div></div>
+            <div><div class="flex items-center gap-2 text-xs font-bold text-pineMuted"><span class="w-2.5 h-2.5 rounded-full bg-[#9FB5AB]"></span>중립</div><div class="stat-num text-2xl mt-2">8건 <span class="text-sm text-pineMuted">13.3%</span></div><div class="text-[11px] text-pineMuted mt-1">평균 별점 3.00점</div></div>
+            <div><div class="flex items-center gap-2 text-xs font-bold text-[#8F631E]"><span class="w-2.5 h-2.5 rounded-full bg-steppeGold"></span>혼합</div><div class="stat-num text-2xl mt-2">4건 <span class="text-sm text-pineMuted">6.7%</span></div><div class="text-[11px] text-pineMuted mt-1">평균 별점 3.50점</div></div>
+          </div>
+          <p class="text-[12px] text-pineMuted mt-5 pt-4 border-t border-sageBorder">전체 평균 별점 <strong>3.72점</strong>(합계 223점). 별점 5점 25건 중 4건(16.0%)이 반어법 불만이며, 이 4건을 1점으로 보정하면 평균 <strong>3.45점</strong>입니다.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card card-hover p-6 space-y-3">
+            <div class="flex justify-between items-center text-xs"><strong class="text-seabuckthorn">R006 · 대학가</strong><span class="chip bg-steppeGold/20 text-[#8F631E]">★5 → 실제 불만</span></div>
+            <p class="font-editorial text-[15px] text-pineInk leading-relaxed">“출입문 바로 옆자리라 영하 30도 바깥 공기를 실내에서도 체험할 수 있었어요 완벽합니다”</p>
+            <p class="text-xs text-sageLeaf font-semibold pt-3 border-t border-sageBorder">→ 출입문 방풍 설비 및 실내 난방 쾌적도 등급 인증</p>
+          </div>
+          <div class="card card-hover p-6 space-y-3">
+            <div class="flex justify-between items-center text-xs"><strong class="text-seabuckthorn">R023 · 자이승</strong><span class="chip bg-steppeGold/20 text-[#8F631E]">★5 → 실제 불만</span></div>
+            <p class="font-editorial text-[15px] text-pineInk leading-relaxed">“구독 해지 버튼을 숨은그림찾기처럼 30분 동안 찾았어요 이런 재미까지 주다니 별 다섯 개 드립니다”</p>
+            <p class="text-xs text-sageLeaf font-semibold pt-3 border-t border-sageBorder">→ 원클릭 즉시 해지 기능 구현 (4-2)</p>
+          </div>
+          <div class="card card-hover p-6 space-y-3">
+            <div class="flex justify-between items-center text-xs"><strong class="text-seabuckthorn">R041 · 수흐바타르 광장</strong><span class="chip bg-steppeGold/20 text-[#8F631E]">★5 → 실제 불만</span></div>
+            <p class="font-editorial text-[15px] text-pineInk leading-relaxed">“와 콘센트가 매장 전체에 딱 하나라니 정말 대단하네요. 덕분에 노트북이 꺼졌어요 최고예요”</p>
+            <p class="text-xs text-sageLeaf font-semibold pt-3 border-t border-sageBorder">→ 좌석 대비 콘센트 보유율 공개 및 멀티탭 구비 제휴점 우선 추천 (4-1)</p>
+          </div>
+          <div class="card card-hover p-6 space-y-3">
+            <div class="flex justify-between items-center text-xs"><strong class="text-seabuckthorn">R052 · 수흐바타르 광장</strong><span class="chip bg-steppeGold/20 text-[#8F631E]">★5 → 실제 불만</span></div>
+            <p class="font-editorial text-[15px] text-pineInk leading-relaxed">“Wi-Fi가 10분마다 끊겨서 강제로 디지털 디톡스했네요 정말 감사해요”</p>
+            <p class="text-xs text-sageLeaf font-semibold pt-3 border-t border-sageBorder">→ 패스 구독자 전용 대역폭 분리 Wi-Fi 인증 필터 (4-1)</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-1 -->
+      <section id="page-3-1" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 3-1 · Co-Purchase Hubs</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">동시구매의 76.5%에 관여하는 두 허브<br class="hidden sm:inline">(차차르간 차·아메리카노) 기반 3대 번들 설계</h2>
+          <p class="lede text-sm text-pineMuted">30쌍 · 총 1,161회 중 두 허브가 포함된 15쌍이 888회(76.5%)입니다. 가중 연결합(총 2,322): 차차르간 차 514(22.1%), 아메리카노 450(19.4%), 크루아상 352(15.2%), 허니케이크 321(13.8%) · 저효율 주변부: 아이스 스무디 21(0.9%), 콜드 레모네이드 17(0.7%)</p>
+        </header>
+        <div class="card p-6"><div id="chartNetworkBundles" class="w-full h-[320px]"></div></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="card card-hover p-6 ring-2 ring-sageLeaf">
+            <div class="flex items-center justify-between"><span class="stat-num text-3xl text-sageLeaf">1위</span><span class="chip bg-sageLeaf text-white">142회 · 12.2%</span></div>
+            <h4 class="font-editorial text-lg font-bold text-pineInk mt-4">겨울 비타민 세트</h4>
+            <p class="text-xs font-semibold text-pineMuted">차차르간 차 + 크루아상</p>
+            <p class="text-[13px] text-pineMuted mt-3 leading-relaxed">노마드 패스(월 120,000 MNT)의 핵심 혜택 번들로 제공해 단품 주문 습관을 세트 주문으로 전환합니다.</p>
+          </div>
+          <div class="card card-hover p-6">
+            <div class="flex items-center justify-between"><span class="stat-num text-3xl text-steppeGold">2위</span><span class="chip bg-steppeGold/20 text-[#8F631E]">118회 · 10.2%</span></div>
+            <h4 class="font-editorial text-lg font-bold text-pineInk mt-4">오후 스터디 세트</h4>
+            <p class="text-xs font-semibold text-pineMuted">아메리카노 + 허니케이크</p>
+            <p class="text-[13px] text-pineMuted mt-3 leading-relaxed">14:00~17:00 비피크 전용 할인 세트로 오후 공석을 채우고 허니케이크 회전율을 높입니다.</p>
+          </div>
+          <div class="card card-hover p-6">
+            <div class="flex items-center justify-between"><span class="stat-num text-3xl text-seabuckthorn">3위</span><span class="chip bg-seabuckthorn/15 text-seabuckthorn">97회 · 8.4%</span></div>
+            <h4 class="font-editorial text-lg font-bold text-pineInk mt-4">혹한기 특선 세트</h4>
+            <p class="text-xs font-semibold text-pineMuted">차차르간 차 + 허니케이크</p>
+            <p class="text-[13px] text-pineMuted mt-3 leading-relaxed">−25°C 이하 한파 예보 시 앱 푸시 쿠폰으로 발송해, 평균 116분 머무는 혹한기 고객의 추가 주문을 유도합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-2 -->
+      <section id="page-3-2" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 3-2 · Owner What-If Simulator</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">비피크 할인율과 좌석 회전율에 따른<br class="hidden sm:inline">월 추가 매출 · 순이익 시뮬레이터</h2>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 card p-6 space-y-6">
+            <div>
+              <span class="section-label">월 프로모션 예산 (MNT)</span>
+              <div class="grid grid-cols-3 gap-2 mt-3">
+                <button onclick="setSimBudget(1200000)" class="sim-budget-btn py-2 rounded-xl text-xs font-bold" data-budget="1200000">1,200,000</button>
+                <button onclick="setSimBudget(2500000)" class="sim-budget-btn py-2 rounded-xl text-xs font-bold" data-budget="2500000">2,500,000</button>
+                <button onclick="setSimBudget(4500000)" class="sim-budget-btn py-2 rounded-xl text-xs font-bold" data-budget="4500000">4,500,000</button>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between items-baseline text-xs font-bold mb-3"><span>비피크(14~17시) 번들 할인율</span><span id="simDiscountVal" class="stat-num text-xl text-seabuckthorn">15%</span></div>
+              <input type="range" id="simDiscountSlider" min="0" max="30" step="1" value="15" oninput="updateSimulator()" />
+            </div>
+            <div>
+              <div class="flex justify-between items-baseline text-xs font-bold mb-3"><span>일일 좌석 회전율 증가폭</span><span id="simTurnoverVal" class="stat-num text-xl text-sageLeaf">+1.5회</span></div>
+              <input type="range" id="simTurnoverSlider" min="0.5" max="3.0" step="0.1" value="1.5" oninput="updateSimulator()" />
+            </div>
+            <p class="text-[11px] text-pineMuted bg-alabaster p-3 rounded-xl border border-sageBorder leading-relaxed">※ 기준 월매출 17,350,000 MNT(정제 84건 매출 1,735,000 MNT × 10 환산), 가격탄력성 1.4, 변동원가율 35%를 가정한 의사결정 시뮬레이션입니다.</p>
+          </div>
+          <div class="lg:col-span-7 space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="card p-5"><span class="text-[11px] text-pineMuted font-semibold block">예상 월 추가 매출</span><span id="simAddRevenue" class="stat-num text-xl text-pineInk mt-3 block">—</span></div>
+              <div class="card p-5"><span class="text-[11px] text-pineMuted font-semibold block">예상 월 순이익 증감</span><span id="simNetProfit" class="stat-num text-xl text-sageLeaf mt-3 block">—</span></div>
+              <div class="card p-5"><span class="text-[11px] text-pineMuted font-semibold block">손익분기 한계 할인율</span><span id="simBreakEven" class="stat-num text-xl text-seabuckthorn mt-3 block">—</span></div>
+            </div>
+            <div class="card p-5"><div id="chartSimulatorLive" class="w-full h-[260px]"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-1 -->
+      <section id="page-4-1" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="kicker">Page 4-1 · Ulaanbaatar Cafe Map</span>
+            <span class="chip bg-steppeGold/20 text-[#8F631E] border border-steppeGold/40">🧪 초기 파일럿(Pilot) 검증 대상 6곳 · 3대 권역 × 2곳</span>
+          </div>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">울란바토르 제휴 카페 6곳과<br class="hidden sm:inline">Wi-Fi · 콘센트 · 패스 시간대 탐색</h2>
+          <p class="lede text-sm text-pineMuted max-w-4xl">Wi-Fi 끊김(R052)과 콘센트 부족(R041) 불만을 해결하기 위해 6개 매장의 위치와 학습 인프라를 지도에서 확인하고 Google Maps로 이동할 수 있습니다. (Wi-Fi·콘센트·난방 수치는 가정치)</p>
+          <div class="rounded-2xl bg-[#FBF3E6] border border-steppeGold/40 px-4 py-3 text-[12px] text-pineInk leading-relaxed">📌 아래 6개 카페는 울란바토르 전체가 아니라 <strong>대학가 · 수흐바타르 광장 · 자이승 3대 권역별 초기 파일럿 검증 대상</strong>입니다. 파일럿 결과(좌석 가동률, 구독 유지율, VOC)를 검증한 뒤 <strong>2단계 권역 내 확대 → 3단계 울란바토르 전역 확대</strong> 순으로 넓혀 갈 예정입니다.</div>
+        </header>
+        <div class="card p-5 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap gap-1.5 p-1 bg-sageTint rounded-2xl">
+              <button onclick="setAppDistrict('all')" class="app-dist-btn px-3.5 py-2 rounded-xl text-xs font-bold" data-appdist="all">전체 (6)</button>
+              <button onclick="setAppDistrict('대학가')" class="app-dist-btn px-3.5 py-2 rounded-xl text-xs font-bold" data-appdist="대학가">대학가 МУИС</button>
+              <button onclick="setAppDistrict('수흐바타르 광장')" class="app-dist-btn px-3.5 py-2 rounded-xl text-xs font-bold" data-appdist="수흐바타르 광장">수흐바타르</button>
+              <button onclick="setAppDistrict('자이승')" class="app-dist-btn px-3.5 py-2 rounded-xl text-xs font-bold" data-appdist="자이승">자이승</button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="toggleComfortFilter('wifi')" id="flt-wifi" class="flt-btn">⚡ Wi-Fi 120Mbps+</button>
+              <button onclick="toggleComfortFilter('outlets')" id="flt-outlets" class="flt-btn">🔌 콘센트 25구+</button>
+              <button onclick="toggleComfortFilter('warmth')" id="flt-warmth" class="flt-btn">🔥 난방 4.7★+</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 space-y-2.5">
+              <div class="relative">
+                <div id="ubMapBadgeBar" class="flex flex-wrap items-center justify-between gap-2 mb-2 rounded-2xl bg-white border border-sageBorder px-3 py-2">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                    <span id="mapBadgeName" class="chip bg-taiga text-white">📍 울란바토르 중심</span>
+                    <span id="mapBadgeDistrict" class="chip bg-sageTint text-pineInk">전체 권역</span>
+                    <span id="mapBadgeCoord" class="chip bg-[#FBF3E6] text-[#8F631E] font-mono">47.9186, 106.9177</span>
+                  </div>
+                  <a id="mapOpenLarge" href="https://www.google.com/maps?q=47.9186,106.9177&z=13" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-seabuckthorn hover:opacity-90 text-white text-[11px] font-bold transition">↗ Google Maps 새 창에서 크게 보기</a>
+                </div>
+                <div id="ubAppMap" class="w-full h-[480px] rounded-2xl border border-sageBorder overflow-hidden bg-[#EEF3F0]">
+                  <iframe id="ubMapFrame" src="https://maps.google.com/maps?q=47.9186,106.9177&z=13&output=embed" class="w-full h-full block" style="border:0" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="울란바토르 Google Maps"></iframe>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between text-[11px] text-pineMuted px-1 gap-2">
+                <div class="flex items-center gap-3">
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-sageLeaf inline-block"></span>대학가</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-seabuckthorn inline-block"></span>수흐바타르</span>
+                  <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-taiga inline-block"></span>자이승</span>
+                </div>
+                <span>권역 필터·카드 버튼으로 지도 이동</span>
+              </div>
+            </div>
+            <div id="realCafeCardsContainer" class="lg:col-span-6 space-y-3 max-h-[510px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4-2 -->
+      <section id="page-4-2" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 4-2 · Student Savings Calculator</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">대학생 월 커피 지출 절약 계산기와<br class="hidden sm:inline">원클릭 즉시 해지 UX</h2>
+        </header>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 card p-6 space-y-6">
+            <span class="section-label">Savings Calculator · 노마드 패스 월 120,000 MNT</span>
+            <div>
+              <div class="flex justify-between items-baseline text-xs font-bold mb-3"><span>주당 카페 공부 방문 횟수</span><span id="calcDaysVal" class="text-seabuckthorn">주 8회</span></div>
+              <input type="range" id="calcDaysSlider" min="1" max="14" step="1" value="8" oninput="updateSavingsCalc()" />
+            </div>
+            <div>
+              <div class="flex justify-between items-baseline text-xs font-bold mb-3"><span>1회 평균 주문액 (MNT)</span><span id="calcPriceVal" class="text-pineInk">10,000 MNT</span></div>
+              <input type="range" id="calcPriceSlider" min="5000" max="16000" step="500" value="10000" oninput="updateSavingsCalc()" />
+            </div>
+            <div class="rounded-2xl bg-taiga text-white p-6 grain">
+              <div class="grid grid-cols-3 gap-3 text-center pb-5 border-b border-white/10">
+                <div><div class="text-[10px] text-sageText">주당 지출</div><div id="calcWeeklySpend" class="font-bold text-sm mt-1">—</div></div>
+                <div><div class="text-[10px] text-sageText">월 지출 (4.3주)</div><div id="calcRegularSpend" class="font-bold text-sm mt-1 text-seabuckthorn">—</div></div>
+                <div><div class="text-[10px] text-sageText">패스 구독료</div><div class="font-bold text-sm mt-1 text-steppeGold">120,000 MNT</div></div>
+              </div>
+              <div class="pt-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <span class="text-xs text-sageText font-bold">월 예상 순절감액</span>
+                <span id="calcNetSave" class="stat-num text-3xl sm:text-4xl">—</span>
+              </div>
+              <p id="calcBreakEvenText" class="text-[11px] text-sageText mt-3"></p>
+            </div>
+          </div>
+          <div class="lg:col-span-5 card p-6 flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="section-label" style="color:#D95D39">R023 불만 해결</span>
+                <span id="subStatusBadge" class="chip bg-sageLeaf/15 text-sageLeaf">구독 이용 중</span>
+              </div>
+              <h3 class="font-editorial text-xl font-bold text-pineInk">원클릭 즉시 해지 시스템</h3>
+              <p class="text-[13px] text-pineMuted leading-relaxed">“해지 버튼을 숨은그림찾기처럼 30분 동안 찾았다(R023)”는 불만을 해결하려고 해지 버튼을 화면에 바로 드러냈습니다. <strong>확인 팝업이나 설득 단계 없이 버튼 한 번으로 즉시 해지</strong>되며, 위약금은 0 MNT이고 남은 기간 혜택은 유지됩니다.</p>
+              <div class="flex items-center gap-2 pt-2">
+                <span class="w-7 h-7 rounded-full bg-sageTint flex items-center justify-center text-xs font-bold">1</span><span class="text-xs text-pineMuted">버튼 클릭</span>
+                <span class="flex-1 h-px bg-sageBorder"></span>
+                <span class="w-7 h-7 rounded-full bg-seabuckthorn text-white flex items-center justify-center text-xs font-bold">✓</span><span class="text-xs text-pineMuted">즉시 해지 완료</span>
+              </div>
+            </div>
+            <div id="subActionArea"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section id="page-5-2" class="subpage-view space-y-8">
+        <header class="space-y-4">
+          <span class="kicker">Page 5-1 · Glossary &amp; Limitations</span>
+          <h2 class="page-title text-3xl sm:text-[38px] text-pineInk">핵심 용어 풀이 및 연구 한계</h2>
+        </header>
+        <div class="card p-6 border-l-4 border-l-steppeGold">
+          <strong class="font-editorial text-pineInk block mb-2">학술적 투명성 및 연구 한계 고지</strong>
+          <p class="text-[13px] text-pineMuted leading-relaxed">본 프로젝트의 6개 카페(Caffé Bene МУИС, Ubean Coffee House, ROC Caffeine Bar, Tom N Toms Coffee, The Coffee Bean &amp; Tea Leaf 자이승, Jack's Coffee 자이승) 명칭·좌표는 울란바토르 매장 정보를 참고한 것입니다. 매장별 Wi-Fi·콘센트·난방 수치, 시간대별 공석률(70%), 평균 1잔 가격(10,000 MNT), 패스 운영 방식은 시나리오용 가정치입니다. POS 거래(84건)·리뷰(60건)·동시구매(30쌍) 수치는 청주대학교 경영학과 「인공지능과경영」 과제의 가설 검증용 시뮬레이션 데이터입니다. 상관관계는 인과관계를 뜻하지 않습니다.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card card-hover p-6"><span class="section-label">Term 01</span><h4 class="font-editorial font-bold text-pineInk mt-2">5단계 시간 분할 오퍼레이션</h4><p class="text-[13px] text-pineMuted mt-2 leading-relaxed">08:00~23:00 운영 시간을 피크(12~14시, 17:30~19:30)와 비피크(14~17시, 19:30~23시)로 나누어 좌석 회전율과 구독 점유율을 최적화하는 운영 전략.</p></div>
+          <div class="card card-hover p-6"><span class="section-label">Term 02</span><h4 class="font-editorial font-bold text-pineInk mt-2">시험기간 02:00 순환 스위치</h4><p class="text-[13px] text-pineMuted mt-2 leading-relaxed">24시간 영업 적자를 피하기 위해 대학가 3개 제휴 카페가 요일별로 순환하며 새벽 02:00까지 3시간 연장 운영하는 네트워크.</p></div>
+          <div class="card card-hover p-6"><span class="section-label">Term 03</span><h4 class="font-editorial font-bold text-pineInk mt-2">전용 서브채널 Wi-Fi</h4><p class="text-[13px] text-pineMuted mt-2 leading-relaxed">다중 접속으로 인한 끊김을 해결하기 위해 노마드 패스 구독자에게 별도 대역폭을 할당하는 전용 무선망.</p></div>
+          <div class="card card-hover p-6"><span class="section-label">Term 04</span><h4 class="font-editorial font-bold text-pineInk mt-2">객단가 (AOV · MNT)</h4><p class="text-[13px] text-pineMuted mt-2 leading-relaxed">총매출액 ÷ 유효 거래건수 (일반 겨울 648,000 ÷ 40 = 16,200 MNT → 혹한기 1,087,000 ÷ 44 = 24,705 MNT, +52.5%).</p></div>
+          <div class="card p-6 md:col-span-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-taiga text-white"><div><span class="section-label" style="color:#C9933B">Summary Report</span><p class="text-[13px] text-sageText mt-1">핵심 결론·검증 로그·ABC·VOC·번들 권고를 A4 한 장 요약 보고서로 인쇄하거나 PDF로 저장합니다.</p></div><button onclick="printSummaryReport()" class="px-4 py-2.5 rounded-xl bg-seabuckthorn hover:bg-[#C24E2C] text-white text-xs font-bold whitespace-nowrap">🖨️ 요약 보고서 출력 (인쇄/PDF)</button></div>
+          <div class="card card-hover p-6 md:col-span-2"><span class="section-label">Term 05</span><h4 class="font-editorial font-bold text-pineInk mt-2">반어법 보정 별점</h4><p class="text-[13px] text-pineMuted mt-2 leading-relaxed">표면 별점은 5점이지만 불만을 비꼰 4건(R006, R023, R041, R052)을 1점으로 보정하면 평균이 3.72점에서 3.45점으로 내려갑니다 (223점 → 207점, 60건).</p></div>
+        </div>
+      </section>
+
+      <div id="pager" class="mt-12 pt-6 border-t border-sageBorder grid grid-cols-2 gap-4"></div>
+    </div>
+
+    <footer class="border-t border-sageBorder bg-white px-6 lg:px-10 py-5 text-xs text-pineMuted">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>본 데이터는 교육용 가상 시뮬레이션 데이터(청주대학교 경영학과 「인공지능과경영」 과제)입니다. · 화폐 단위: MNT</span>
+        <span>© 2026 노마드빈 UB (Nomad Bean UB) · 발표자 온다르마</span>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div id="printReport">
+  <h1>노마드빈 UB (Nomad Bean UB) — 분석 요약 보고서</h1>
+  <div>청주대학교 경영학과 「인공지능과경영」 · 발표자 온다르마 · 화폐 단위 MNT</div>
+  <h2>1. 핵심 결론 (Answer First)</h2>
+  <table><tr><th>가설</th><th>결과</th><th>근거</th></tr>
+  <tr><td>H1 혹한 역설</td><td>채택</td><td>혹한기 매출 1,087,000 MNT (+67.7%), 객단가 24,705 MNT (+52.5%), 체류 116.0분 (+93.0%), 차+베이커리 비중 74.3% · r(기온-매출) = −0.41, r(기온-체류) = −0.80</td></tr>
+  <tr><td>H2 메뉴 효율화</td><td>채택</td><td>C등급 2종 합계 5.2%, 혹한기 판매 0건</td></tr></table>
+  <h2>2. 데이터 검증 로그</h2>
+  <div>원본 90건 → 결측 3건 제외(T017, T049, T065) · 중복 2건 제외(T011, T033) · 이상치 1건 제외(T081) · 포맷 수정 5건(T006, T044, T023, T055, T076) → <strong>최종 84건 · 154개 · 1,735,000 MNT</strong></div>
+  <h2>3. 날씨-매출 비교</h2>
+  <table><tr><th>지표</th><th>일반 겨울 (−24°C 이상)</th><th>혹한기 (−25°C 이하)</th><th>변화</th></tr>
+  <tr><td>거래 / 수량</td><td>40건 / 58개</td><td>44건 / 96개</td><td>+10.0% / +65.5%</td></tr>
+  <tr><td>매출</td><td>648,000 MNT</td><td>1,087,000 MNT</td><td>+67.7%</td></tr>
+  <tr><td>객단가</td><td>16,200 MNT</td><td>24,705 MNT</td><td>+52.5%</td></tr>
+  <tr><td>평균 체류</td><td>60.1분</td><td>116.0분</td><td>+93.0%</td></tr>
+  <tr><td>차+베이커리 비중</td><td>40.4%</td><td>74.3%</td><td>+33.9%p</td></tr></table>
+  <h2>4. ABC 메뉴 분석</h2>
+  <table><tr><th>등급</th><th>메뉴 (매출 · 비중)</th><th>권고</th></tr>
+  <tr><td>A (80.9%)</td><td>차차르간 차 480,000 (27.7%) · 허니케이크 350,000 (20.2%) · 아메리카노 333,000 (19.2%) · 크루아상 240,000 (13.8%)</td><td>재고 우선 확보 · 구독 대표 메뉴</td></tr>
+  <tr><td>B (13.9%)</td><td>카페라떼 132,000 (7.6%) · 카푸치노 110,000 (6.3%)</td><td>원두·우유 공용화, 비피크 프로모션</td></tr>
+  <tr><td>C (5.2%)</td><td>아이스 스무디 64,000 (3.7%) · 콜드 레모네이드 26,000 (1.5%)</td><td>동절기 단종 → 따뜻한 레몬차·핫 과일차</td></tr></table>
+  <h2>5. VOC 감성 분석 (60건 · 평균 3.72점)</h2>
+  <div>긍정 30건 (50.0%) · 일반 부정 14건 (23.3%) · 반어법 부정 4건 (6.7%) · 중립 8건 (13.3%) · 혼합 4건 (6.7%) → 실제 부정 18건 (30.0%)</div>
+  <div>반어법 불만: R006 출입문 외풍 · R023 해지 버튼 숨김 · R041 콘센트 1개 · R052 Wi-Fi 10분마다 끊김</div>
+  <h2>6. 동시구매 허브 & 번들</h2>
+  <div>30쌍 · 1,161회 · 가중연결합 2,322 — 핵심 허브: 차차르간 차 514 (22.1%), 아메리카노 450 (19.4%) / 베이커리 앵커: 크루아상 352 (15.2%), 허니케이크 321 (13.8%)</div>
+  <table><tr><th>순위</th><th>번들</th><th>동시구매</th><th>운영안</th></tr>
+  <tr><td><strong>1위</strong></td><td>차차르간 차+크루아상</td><td>142회</td><td>겨울 비타민 세트 · −25°C 이하 예보 시 자동 노출</td></tr>
+  <tr><td><strong>2위</strong></td><td>아메리카노+허니케이크</td><td>118회</td><td>오후 스터디 세트 · 비피크 14~17시 구독 우대</td></tr>
+  <tr><td><strong>3위</strong></td><td>차차르간 차+허니케이크</td><td>97회</td><td>혹한기 특선 세트 · 장시간 체류 고객 대상</td></tr></table>
+  <h2>7. 실행 권고</h2>
+  <div>① −25°C 이하 예보 시 비타민 세트 자동 노출·재고 확보 ② 냉음료 2종 동절기 단종 ③ 비피크 14~17시 구독 우대(가동률 +15%p 목표) ④ 방풍·콘센트·Wi-Fi 개선 및 원클릭 해지 ⑤ 3대 권역(대학가 МУИС · 수흐바타르 광장 · 자이승) 파일럿 6곳은 <strong>초기 검증 모델</strong>로 운영한다. 수테차로 대표되는 전통 차 문화와 현대 도시·학습 리듬이 공존하는 맥락에 맞춰 커피와 차차르간 차를 함께 제공하고, 검증 결과에 따라 권역 내 → 전역으로 단계적으로 확대한다.</div>
+  <p style="margin-top:14px;font-size:10px;color:#4E635B">본 데이터는 교육용 가상 시뮬레이션 데이터(청주대학교 경영학과 「인공지능과경영」 과제)입니다.</p>
+</div>
+
+<div id="reportModal" class="fixed inset-0 z-[1100] hidden flex-col bg-[#11221C]/60" role="dialog" aria-modal="true" aria-label="요약 보고서 미리보기">
+  <div class="bg-white border-b border-sageBorder px-4 py-3 flex flex-wrap items-center gap-2 shadow-sm">
+    <div class="mr-auto"><span class="section-label" style="color:#D95D39">Summary Report · A4 Preview</span><div class="font-editorial font-bold text-pineInk text-sm">A4 1장 요약 보고서 미리보기</div></div>
+    <button onclick="doPrintReport()" class="px-3 py-2 rounded-xl bg-taiga hover:bg-sageLeaf text-white text-[12px] font-bold">🖨️ 인쇄 / PDF 저장</button>
+    <button onclick="downloadReport('html')" class="px-3 py-2 rounded-xl bg-seabuckthorn hover:bg-[#C24E2C] text-white text-[12px] font-bold">⬇ .html 다운로드</button>
+    <button onclick="downloadReport('txt')" class="px-3 py-2 rounded-xl border border-sageBorder hover:bg-sageTint text-pineInk text-[12px] font-bold">⬇ .txt 다운로드</button>
+    <button onclick="closeReportModal()" aria-label="닫기" class="w-9 h-9 rounded-full bg-sageTint hover:bg-sageBorder text-pineInk font-bold">×</button>
+    <p id="printNotice" class="w-full text-[11px] text-pineMuted">💡 인쇄 창에서 대상 '<strong>PDF로 저장</strong>'을 고르면 PDF로 저장됩니다. 미리보기(iframe) 환경에서는 브라우저가 인쇄를 막을 수 있으니, 인쇄 창이 뜨지 않으면 <strong>.html 다운로드</strong> 후 그 파일을 열어 Ctrl+P(Mac ⌘+P)를 누르세요.</p>
+  </div>
+  <div id="reportCopyBox" class="hidden bg-[#FBF3E6] border-b border-steppeGold px-4 py-3 space-y-2">
+    <div class="flex flex-wrap items-center gap-2 text-[12px]">
+      <strong id="reportCopyTitle" class="text-pineInk mr-auto">📋 복사 가능한 보고서</strong>
+      <button onclick="copyReportArea()" class="px-3 py-1.5 rounded-lg bg-taiga text-white text-[11px] font-bold">📋 다시 복사</button>
+      <button onclick="document.getElementById('reportCopyBox').classList.add('hidden')" class="px-3 py-1.5 rounded-lg border border-sageBorder bg-white text-pineInk text-[11px] font-bold">접기</button>
+    </div>
+    <p id="reportCopyHint" class="text-[11px] text-pineMuted"></p>
+    <textarea id="reportCopyArea" readonly class="w-full h-40 rounded-xl border border-sageBorder bg-white p-3 font-mono text-[11px] text-pineInk"></textarea>
+  </div>
+  <div class="flex-1 overflow-auto p-4 sm:p-8" onclick="if(event.target===this)closeReportModal()"><div id="reportSheet" class="report-sheet"></div></div>
+</div>
+
+<div id="toastBanner" class="fixed bottom-5 right-5 z-50 bg-taiga text-white px-4 py-3 rounded-xl shadow-lg border border-sageLeaf text-xs font-semibold hidden items-center gap-2">
+  <span class="text-seabuckthorn font-bold">✓</span><span id="toastMessage"></span>
+</div>
+
+<script>
+const chapters = [
+  { key: '0', roman: '0', title: '연구 배경 및 핵심 결론', pages: [
+    { id: '0-1', label: '연구 출처 및 양면 문제 정의' },
+    { id: '0-2', label: '핵심 결론 및 Before·After' } ] },
+  { key: '1', roman: 'I', title: '시간대·기온별 수요 분석', pages: [
+    { id: '1-1', label: '5단계 시간대 & 시험기간 02시' },
+    { id: '1-2', label: '혹한기 매출 & 데이터 검증' } ] },
+  { key: '2', roman: 'II', title: '메뉴 · VOC 사각지대', pages: [
+    { id: '2-1', label: 'ABC 파레토 & 동절기 메뉴' },
+    { id: '2-2', label: 'VOC 60건 & 반어법 탐지' } ] },
+  { key: '3', roman: 'III', title: '번들 · 수익 시뮬레이터', pages: [
+    { id: '3-1', label: '동시구매 허브 & 3대 번들' },
+    { id: '3-2', label: '사장님 What-If 시뮬레이터' } ] },
+  { key: '4', roman: 'IV', title: '노마드 패스 앱', pages: [
+    { id: '4-1', label: '울란바토르 지도 & 인프라' },
+    { id: '4-2', label: '절약 계산기 & 즉시 해지' } ] },
+  { key: '5', roman: 'V', title: '용어 · 데이터 출처 · 한계', pages: [
+    { id: '5-2', label: '용어 풀이 & 연구 한계' } ] }
+];
+const pageOrder = chapters.flatMap(c => c.pages.map(p => ({ ...p, chapter: c })));
+const visited = new Set();
+let currentPage = '0-1';
+
+const realUbCafes = [
+  { num: 1, id: 'c1', name: 'Caffé Bene — МУИС салбар (카페베네 국립대점)', shortName: 'Caffé Bene МУИС', district: '대학가', address: 'Baga Toiruu, Sukhbaatar District (몽골국립대학교 정문 인근)', lat: 47.9218, lng: 106.9186, wifiMbps: 135, outletCount: 28, warmth: 4.7, passWindow: '14:00~17:00 / 19:30~23:00 (시험기간 월·수·금 02:00)', q: 'Caffe Bene NUM Ulaanbaatar', pinColor: '#2E6F56' },
+  { num: 2, id: 'c2', name: 'Ubean Coffee House (유빈 커피하우스)', shortName: 'Ubean Coffee House', district: '대학가', address: 'University Street, Sukhbaatar District (대학가 스터디존)', lat: 47.9204, lng: 106.9162, wifiMbps: 160, outletCount: 32, warmth: 4.5, passWindow: '14:00~17:00 / 19:30~23:00 (시험기간 화·목 02:00)', q: 'Ubean Coffee House Ulaanbaatar', pinColor: '#2E6F56' },
+  { num: 3, id: 'c3', name: 'ROC Caffeine Bar — Төв салбар (록 카페인바 본점)', shortName: 'ROC Caffeine Bar', district: '수흐바타르 광장', address: 'Seoul Street / Peace Ave 인근, Sukhbaatar District', lat: 47.9175, lng: 106.9177, wifiMbps: 150, outletCount: 16, warmth: 4.6, passWindow: '14:00~17:00 (비피크 전용)', q: 'ROC Caffeine Bar Ulaanbaatar', pinColor: '#D95D39' },
+  { num: 4, id: 'c4', name: 'Tom N Toms Coffee — Энхтайваны өргөн чөлөө (탐앤탐스 평화대로점)', shortName: 'Tom N Toms Coffee', district: '수흐바타르 광장', address: 'Peace Avenue, Sukhbaatar Square 인근', lat: 47.9163, lng: 106.9135, wifiMbps: 115, outletCount: 40, warmth: 4.8, passWindow: '14:00~17:00 / 19:30~23:00', q: 'Tom N Toms Coffee Ulaanbaatar', pinColor: '#D95D39' },
+  { num: 5, id: 'c5', name: 'The Coffee Bean & Tea Leaf — Зайсан (커피빈 자이승점)', shortName: 'The Coffee Bean Зайсан', district: '자이승', address: 'Zaisan Hill / Zaisan Square, Khan-Uul District', lat: 47.8872, lng: 106.9154, wifiMbps: 140, outletCount: 26, warmth: 4.9, passWindow: '14:00~17:00 / 19:30~23:00', q: 'The Coffee Bean Tea Leaf Zaisan Ulaanbaatar', pinColor: '#132A22' },
+  { num: 6, id: 'c6', name: "Jack's Coffee — Зайсан салбар (잭스커피 자이승점)", shortName: "Jack's Coffee Зайсан", district: '자이승', address: 'Zaisan Street, Khan-Uul District', lat: 47.8895, lng: 106.9128, wifiMbps: 125, outletCount: 22, warmth: 4.7, passWindow: '14:00~17:00 / 19:30~23:00 (시험기간 토·일 02:00)', q: "Jack's Coffee Zaisan Ulaanbaatar", pinColor: '#132A22' }
+].map(c => ({ ...c, mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(c.q), infoUrl: 'https://www.google.com/search?q=' + encodeURIComponent(c.q) }));
+
+let simBudget = 2500000;
+let appDistrictFilter = 'all';
+let activeComfortFilters = { wifi: false, outlets: false, warmth: false };
+let ubAppMap = null;
+let appMarkersMap = {};
+const PASS_FEE = 120000;
+const SUB_END = new Date('2026-12-31T23:59:59');
+let cancelPressStart = 0;
+
+function renderSidebar() {
+  document.getElementById('sidebarNav').innerHTML = chapters.map(c => `
+    <div>
+      <div class="px-2 mb-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-sageText/60">
+        <span class="text-seabuckthorn font-editorial mr-1">${c.roman}.</span>${c.title}
+      </div>
+      <div class="space-y-0.5">
+        ${c.pages.map(p => {
+          const idx = pageOrder.findIndex(x => x.id === p.id) + 1;
+          return `<button onclick="openSubPage('${p.id}')" class="side-page-btn" data-page="${p.id}"><span class="num">${String(idx).padStart(2, '0')}</span><span class="leading-snug">${p.label}</span></button>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function openSubPage(pageId) {
+  const idx = pageOrder.findIndex(p => p.id === pageId);
+  if (idx < 0) return;
+  currentPage = pageId;
+  visited.add(pageId);
+  const info = pageOrder[idx];
+
+  document.querySelectorAll('.subpage-view').forEach(el => el.classList.remove('active-subpage'));
+  document.getElementById('page-' + pageId).classList.add('active-subpage');
+
+  document.querySelectorAll('.side-page-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.page === pageId);
+    btn.classList.toggle('visited', visited.has(btn.dataset.page));
+  });
+
+  document.getElementById('topChapterBadge').textContent = `Chapter ${info.chapter.roman} · ${info.chapter.title}`;
+  document.getElementById('topPageTitle').textContent = info.label;
+  document.getElementById('topSubTabsContainer').innerHTML = info.chapter.pages.length > 1 ? info.chapter.pages.map(t => `
+    <button onclick="openSubPage('${t.id}')" class="px-3 py-1.5 rounded-lg text-[11px] font-bold transition ${t.id === pageId ? 'bg-taiga text-white' : 'bg-sageTint text-pineInk hover:bg-sageBorder'}">${t.label}</button>`).join('') : '';
+
+  const pct = Math.round(((idx + 1) / pageOrder.length) * 100);
+  document.getElementById('topProgressBar').style.width = pct + '%';
+  document.getElementById('sideProgressBar').style.width = Math.round((visited.size / pageOrder.length) * 100) + '%';
+  document.getElementById('sideProgressText').textContent = `${visited.size} / ${pageOrder.length}`;
+
+  const prev = pageOrder[idx - 1];
+  const next = pageOrder[idx + 1];
+  document.getElementById('pager').innerHTML = `
+    <div>${prev ? `<button onclick="openSubPage('${prev.id}')" class="group w-full text-left card card-hover p-4"><span class="text-[11px] text-pineMuted font-semibold">← 이전</span><span class="block font-editorial font-bold text-sm text-pineInk mt-1 group-hover:text-seabuckthorn transition">${prev.label}</span></button>` : ''}</div>
+    <div>${next ? `<button onclick="openSubPage('${next.id}')" class="group w-full text-right rounded-[20px] p-4 bg-taiga hover:bg-taigaLight transition"><span class="text-[11px] text-sageText font-semibold">다음 →</span><span class="block font-editorial font-bold text-sm text-white mt-1">${next.label}</span></button>` : `<button onclick="openSubPage('0-1')" class="w-full text-right rounded-[20px] p-4 bg-seabuckthorn hover:bg-[#C24E2C] transition"><span class="text-[11px] text-white/80 font-semibold">처음으로 ↺</span><span class="block font-editorial font-bold text-sm text-white mt-1">연구 출처 및 양면 문제 정의</span></button>`}</div>`;
+
+  closeMobileSidebar();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => {
+    resizeVisibleCharts();
+    if (pageId === '4-1') initAndRefreshAppMap();
+  }, 120);
+}
+
+function stepPage(dir) {
+  const idx = pageOrder.findIndex(p => p.id === currentPage);
+  const target = pageOrder[idx + dir];
+  if (target) openSubPage(target.id);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (!document.getElementById('cafeInfoModal').classList.contains('hidden') || !document.getElementById('reportModal').classList.contains('hidden')) return;
+  if (e.key === 'ArrowRight') stepPage(1);
+  if (e.key === 'ArrowLeft') stepPage(-1);
+});
+
+const sidebar = document.getElementById('sidebar');
+const mobileOverlay = document.getElementById('mobileOverlay');
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  sidebar.classList.remove('-translate-x-full');
+  mobileOverlay.classList.remove('hidden');
+});
+function closeMobileSidebar() {
+  if (window.innerWidth < 1024) sidebar.classList.add('-translate-x-full');
+  mobileOverlay.classList.add('hidden');
+}
+mobileOverlay.addEventListener('click', closeMobileSidebar);
+
+function setRangeFill(el) {
+  const p = ((el.value - el.min) / (el.max - el.min)) * 100;
+  el.style.setProperty('--p', p + '%');
+}
+
+function createMarkerIcon(cafe) {
+  return L.divIcon({ className: 'bg-transparent border-0', html: `<div class="custom-cafe-marker" style="background-color:${cafe.pinColor};">${cafe.num}</div>`, iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -18] });
+}
+
+function buildPopupHtml(cafe) {
+  return `<div style="min-width:240px;font-family:Pretendard,sans-serif;padding:2px;">
+    <div style="font-size:10px;font-weight:800;color:#D95D39;letter-spacing:.08em;">#${cafe.num} · ${cafe.district}</div>
+    <div style="font-weight:800;font-size:13px;color:#11221C;margin-top:3px;line-height:1.35;">${cafe.name}</div>
+    <div style="font-size:11px;color:#4E635B;margin-top:5px;">⚡ <strong>${cafe.wifiMbps}Mbps</strong> · 🔌 <strong>${cafe.outletCount}구</strong> · 🔥 ${cafe.warmth}★ <span style="color:#8F631E">(가정치)</span></div>
+    <div style="font-size:11px;color:#2E6F56;font-weight:700;margin-top:3px;">패스: ${cafe.passWindow}</div>
+    <a href="${cafe.mapsUrl}" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;margin-top:8px;padding:7px 10px;background:#132A22;color:#FFFFFF !important;border-radius:8px;text-decoration:none;font-size:11px;font-weight:700;">📍 Google Maps 위치·리뷰</a>
+  </div>`;
+}
+
+const UB_CENTER = [47.9186, 106.9177];
+const DISTRICT_LABEL = { '대학가': '대학가 МУИС', '수흐바타르 광장': '수흐바타르 광장', '자이승': '자이승 Зайсан' };
+let currentMapKey = '';
+function setGoogleMap(lat, lng, zoom, name, district) {
+  const key = `${lat},${lng},${zoom}`;
+  const frame = document.getElementById('ubMapFrame');
+  if (frame && key !== currentMapKey) {
+    frame.src = `https://maps.google.com/maps?q=${lat},${lng}&z=${zoom}&output=embed`;
+    currentMapKey = key;
+  }
+  document.getElementById('mapBadgeName').textContent = '📍 ' + name;
+  document.getElementById('mapBadgeDistrict').textContent = district;
+  document.getElementById('mapBadgeCoord').textContent = `${lat}, ${lng}`;
+  document.getElementById('mapOpenLarge').href = `https://www.google.com/maps?q=${lat},${lng}&z=${zoom}`;
+}
+function syncMapToDistrict() {
+  if (appDistrictFilter === 'all') { setGoogleMap(UB_CENTER[0], UB_CENTER[1], 13, '울란바토르 중심', '전체 권역 · 파일럿 6곳'); return; }
+  const c = realUbCafes.find(x => x.district === appDistrictFilter);
+  if (c) setGoogleMap(c.lat.toFixed(4), c.lng.toFixed(4), 16, `#${c.num} ${c.shortName}`, DISTRICT_LABEL[c.district]);
+}
+function retryMap() { currentMapKey = ''; syncMapToDistrict(); }
+function initAndRefreshAppMap() { renderAppCafesAndMarkers(); }
+
+function setAppDistrict(dist) {
+  appDistrictFilter = dist;
+  styleDistrictButtons();
+  renderAppCafesAndMarkers();
+}
+
+function styleDistrictButtons() {
+  document.querySelectorAll('.app-dist-btn').forEach(btn => {
+    btn.className = 'app-dist-btn px-3.5 py-2 rounded-xl text-xs font-bold transition ' + (btn.dataset.appdist === appDistrictFilter ? 'bg-taiga text-white shadow-sm' : 'text-pineInk hover:bg-white');
+  });
+}
+
+function styleFilterButtons() {
+  Object.keys(activeComfortFilters).forEach(key => {
+    const on = activeComfortFilters[key];
+    document.getElementById('flt-' + key).className = 'flt-btn px-3 py-1.5 rounded-full text-xs font-bold transition border ' + (on ? 'bg-seabuckthorn text-white border-seabuckthorn shadow-sm' : 'bg-white text-pineInk border-sageBorder hover:border-seabuckthorn');
+  });
+}
+
+function toggleComfortFilter(key) {
+  activeComfortFilters[key] = !activeComfortFilters[key];
+  styleFilterButtons();
+  renderAppCafesAndMarkers();
+}
+
+function getFilteredCafes() {
+  return realUbCafes.filter(c => {
+    if (appDistrictFilter !== 'all' && c.district !== appDistrictFilter) return false;
+    if (activeComfortFilters.wifi && c.wifiMbps < 120) return false;
+    if (activeComfortFilters.outlets && c.outletCount < 25) return false;
+    if (activeComfortFilters.warmth && c.warmth < 4.7) return false;
+    return true;
+  });
+}
+
+function renderAppCafesAndMarkers() {
+  const filtered = getFilteredCafes();
+  const container = document.getElementById('realCafeCardsContainer');
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="p-8 text-center text-xs text-pineMuted bg-alabaster rounded-2xl border border-dashed border-sageBorder">조건을 모두 만족하는 매장이 없습니다. 필터를 일부 해제해 보세요.</div>`;
+  } else {
+    container.innerHTML = filtered.map(c => `
+      <div class="p-4 rounded-2xl bg-white border border-sageBorder hover:border-seabuckthorn hover:shadow-md transition space-y-3">
+        <div class="flex items-start gap-3">
+          <span class="shrink-0 w-9 h-9 rounded-xl text-white font-bold text-sm flex items-center justify-center" style="background:${c.pinColor}">${c.num}</span>
+          <div class="min-w-0">
+            <h4 class="font-bold text-sm text-pineInk leading-snug">${c.name}</h4>
+            <p class="text-[11px] text-pineMuted mt-0.5">📍 ${c.address}</p>
+            <p class="text-[11px] font-bold text-sageLeaf mt-1">${c.passWindow}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
+          <div class="bg-alabaster rounded-xl py-2"><span class="text-pineMuted block">Wi-Fi</span><strong>${c.wifiMbps} Mbps</strong></div>
+          <div class="bg-alabaster rounded-xl py-2"><span class="text-pineMuted block">콘센트</span><strong>${c.outletCount}구</strong></div>
+          <div class="bg-alabaster rounded-xl py-2"><span class="text-pineMuted block">난방</span><strong class="text-sageLeaf">${c.warmth.toFixed(1)}★</strong></div>
+        </div>
+        <div class="flex items-center justify-between gap-2 text-[11px]">
+          <button onclick="focusAppMapCafe('${c.id}')" class="px-3 py-1.5 rounded-lg bg-sageTint hover:bg-sageBorder text-pineInk font-bold transition">🗺️ 지도에서 보기</button>
+          <div class="flex gap-1.5">
+            <a href="${c.mapsUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-taiga hover:bg-sageLeaf text-white font-bold transition">Google Maps</a>
+            <button type="button" onclick="openCafeInfo('${c.id}')" class="px-3 py-1.5 rounded-lg border border-sageBorder hover:bg-sageTint text-pineInk font-bold transition">정보</button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+  syncMapToDistrict();
+
+}
+
+const CAFE_TRAITS = {
+  c1: { feature: '몽골국립대 정문 바로 앞, 수업 사이 공강 시간에 들르기 좋은 대학가 거점', tips: ['정문 도보권 · 공강 시간 활용', '시험기간 월·수·금 02:00까지 연장', '콘센트 28구로 노트북 작업 적합'] },
+  c2: { feature: '스터디존을 갖춘 대학가 대표 장시간 학습형 카페', tips: ['Wi-Fi 160Mbps로 6곳 중 가장 빠름', '콘센트 32구 · 장시간 과제 적합', '시험기간 화·목 02:00까지 연장'] },
+  c3: { feature: '광장 도심 한가운데, 짧고 집중도 높은 작업에 맞는 카페인바', tips: ['비피크 14:00~17:00 전용 패스', 'Wi-Fi 150Mbps · 빠른 자료 검색', '콘센트 16구로 적은 편 → 충전 후 방문 권장'] },
+  c4: { feature: '평화대로변 대형 매장, 팀플 모임과 단체 작업에 강함', tips: ['콘센트 40구로 6곳 중 최다', '난방 4.8★ · 혹한기 장시간 체류 적합', '저녁 19:30~23:00 패스 이용 가능'] },
+  c5: { feature: '자이승 언덕의 조용한 프리미엄 매장, 가장 따뜻한 실내', tips: ['난방 4.9★로 6곳 중 최고', '조용한 분위기 · 집중 과제 적합', '오후·저녁 두 시간대 패스 이용'] },
+  c6: { feature: '자이승 주거지 인근, 주말 학습 수요를 받는 동네형 카페', tips: ['시험기간 토·일 02:00까지 연장', '콘센트 22구 · 개인 노트북 작업 적합', '오후·저녁 두 시간대 패스 이용'] }
+};
+const DISTRICT_FULL = { '대학가': '대학가 МУИС', '수흐바타르 광장': '수흐바타르 광장', '자이승': '자이승 Зайсан' };
+let cafeInfoLastFocus = null;
+function openCafeInfo(id) {
+  const c = realUbCafes.find(x => x.id === id); if (!c) return;
+  const t = CAFE_TRAITS[id] || { feature: '-', tips: [] };
+  const laptopOk = c.wifiMbps >= 120 && c.outletCount >= 22;
+  const extended = /02:00/.test(c.passWindow);
+  document.getElementById('cafeInfoBody').innerHTML = `
+    <button onclick="closeCafeInfo()" aria-label="닫기" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-sageTint hover:bg-sageBorder text-pineInk font-bold">×</button>
+    <div class="flex items-center gap-3 pr-10">
+      <span class="shrink-0 w-11 h-11 rounded-2xl text-white font-bold flex items-center justify-center" style="background:${c.pinColor}">${c.num}</span>
+      <div><span class="section-label" style="color:#D95D39">${DISTRICT_FULL[c.district]} · 파일럿 #${c.num}</span>
+      <h3 id="cafeInfoTitle" class="font-editorial text-base font-bold text-pineInk leading-snug mt-0.5">${c.name}</h3></div>
+    </div>
+    <div class="mt-4 rounded-2xl bg-alabaster border border-sageBorder p-3 text-[12px] text-pineMuted space-y-1">
+      <div>📍 ${c.address}</div>
+      <div class="font-mono text-pineInk">위도 ${c.lat.toFixed(4)}°N · 경도 ${c.lng.toFixed(4)}°E</div>
+    </div>
+    <div class="mt-4 grid grid-cols-3 gap-2 text-center text-[11px]">
+      <div class="rounded-xl bg-sageTint p-2.5"><span class="block text-pineMuted">Wi-Fi</span><strong class="text-pineInk text-sm">${c.wifiMbps} Mbps</strong></div>
+      <div class="rounded-xl bg-sageTint p-2.5"><span class="block text-pineMuted">콘센트</span><strong class="text-pineInk text-sm">${c.outletCount}구</strong></div>
+      <div class="rounded-xl bg-sageTint p-2.5"><span class="block text-pineMuted">난방 쾌적도</span><strong class="text-sageLeaf text-sm">${c.warmth.toFixed(1)}★</strong></div>
+    </div>
+    <div class="mt-2 rounded-xl border border-sageBorder p-2.5 text-[12px]"><span class="text-pineMuted">🎫 패스 이용 시간대</span><strong class="block text-sageLeaf mt-0.5">${c.passWindow}</strong></div>
+    <div class="mt-4 text-[12.5px] text-pineInk font-bold">💬 ${t.feature}</div>
+    <div class="mt-2 flex flex-wrap gap-1.5 text-[11px]">
+      <span class="chip ${laptopOk ? 'bg-sageTint text-sageLeaf' : 'bg-[#FBF3E6] text-[#8F631E]'}">${laptopOk ? '✅ 장시간 과제·노트북 작업 적합' : '⚠️ 단시간 작업 권장'}</span>
+      <span class="chip ${extended ? 'bg-sageTint text-sageLeaf' : 'bg-alabaster text-pineMuted'}">${extended ? '🌙 시험기간 연장 운영' : '연장 운영 없음'}</span>
+    </div>
+    <ul class="mt-3 space-y-1 text-[12px] text-pineMuted list-disc pl-5">${t.tips.map(x => `<li>${x}</li>`).join('')}</ul>
+    <p class="mt-3 text-[10.5px] text-[#8F631E]">※ Wi-Fi·콘센트·난방 수치와 추천 포인트는 교육용 가정치입니다.</p>
+    <div class="mt-4 flex gap-2">
+      <a href="${c.mapsUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl bg-taiga hover:bg-sageLeaf text-white text-[12px] font-bold">📍 Google Maps에서 열기 ↗</a>
+      <button onclick="closeCafeInfo()" class="px-4 py-2 rounded-xl border border-sageBorder hover:bg-sageTint text-pineInk text-[12px] font-bold">닫기</button>
+    </div>`;
+  cafeInfoLastFocus = document.activeElement;
+  const m = document.getElementById('cafeInfoModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+  m.querySelector('button').focus();
+}
+function closeCafeInfo() {
+  const m = document.getElementById('cafeInfoModal');
+  if (m.classList.contains('hidden')) return;
+  m.classList.add('hidden'); m.classList.remove('flex');
+  document.body.style.overflow = '';
+  if (cafeInfoLastFocus) cafeInfoLastFocus.focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCafeInfo(); });
+
+function focusAppMapCafe(cafeId) {
+  const c = realUbCafes.find(x => x.id === cafeId);
+  if (!c) return;
+  setGoogleMap(c.lat.toFixed(4), c.lng.toFixed(4), 17, `#${c.num} ${c.shortName}`, DISTRICT_LABEL[c.district]);
+  document.getElementById('ubAppMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function setSimBudget(amount) {
+  simBudget = amount;
+  document.querySelectorAll('.sim-budget-btn').forEach(btn => {
+    btn.className = 'sim-budget-btn py-2 rounded-xl text-xs font-bold transition ' + (Number(btn.dataset.budget) === amount ? 'bg-taiga text-white shadow-sm' : 'bg-sageTint text-pineInk hover:bg-sageBorder');
+  });
+  updateSimulator();
+}
+
+function updateSimulator() {
+  const dEl = document.getElementById('simDiscountSlider');
+  const tEl = document.getElementById('simTurnoverSlider');
+  setRangeFill(dEl); setRangeFill(tEl);
+  const discount = Number(dEl.value);
+  const turnover = Number(tEl.value);
+  document.getElementById('simDiscountVal').textContent = `${discount}%`;
+  document.getElementById('simTurnoverVal').textContent = `+${turnover.toFixed(1)}회`;
+
+  const baseRevenue = 17350000; // 1,735,000 MNT × 10
+  const elasticity = 1.4;
+  const costRatio = 0.35;
+  const demandMultiplier = 1 + (elasticity * (discount / 100)) + (turnover * 0.14);
+  const budgetBoost = 1 + (simBudget / 25000000);
+  const projectedRevenue = Math.round(baseRevenue * demandMultiplier * (1 - discount / 100) * budgetBoost);
+  const addRevenue = projectedRevenue - baseRevenue;
+  const baseMargin = baseRevenue * (1 - costRatio);
+  const projectedMargin = projectedRevenue - (baseRevenue * demandMultiplier * budgetBoost * costRatio) - (simBudget * 0.25);
+  const netProfitChange = Math.round(projectedMargin - baseMargin);
+  const breakEvenDiscount = (24.5 - (simBudget / 2500000) * 2.1).toFixed(1);
+
+  document.getElementById('simAddRevenue').textContent = `${addRevenue >= 0 ? '+' : ''}${addRevenue.toLocaleString()} MNT`;
+  const profitEl = document.getElementById('simNetProfit');
+  profitEl.textContent = `${netProfitChange >= 0 ? '+' : ''}${netProfitChange.toLocaleString()} MNT`;
+  profitEl.className = 'stat-num text-xl mt-3 block ' + (netProfitChange >= 0 ? 'text-sageLeaf' : 'text-seabuckthorn');
+  document.getElementById('simBreakEven').textContent = `${breakEvenDiscount}%`;
+
+  if (typeof Plotly === 'undefined') return;
+  const fmt = v => `${Math.round(v).toLocaleString()} MNT`;
+  Plotly.react('chartSimulatorLive', [{
+    x: ['기존 월매출', '예상 월매출', '순이익 증감'],
+    y: [baseRevenue, projectedRevenue, netProfitChange],
+    type: 'bar',
+    marker: { color: ['#9FB5AB', '#132A22', netProfitChange >= 0 ? '#2E6F56' : '#D95D39'] },
+    text: [fmt(baseRevenue), fmt(projectedRevenue), `${netProfitChange >= 0 ? '+' : ''}${fmt(netProfitChange)}`],
+    textposition: 'auto',
+    hovertemplate: '%{x}: %{y:,} MNT<extra></extra>'
+  }], { ...baseLayout(), margin: { t: 20, r: 20, b: 35, l: 95 }, bargap: 0.45, yaxis: { title: 'MNT', tickformat: ',', gridcolor: '#E6ECE9', zeroline: false } }, { displayModeBar: false, responsive: true });
+}
+
+function updateSavingsCalc() {
+  const vEl = document.getElementById('calcDaysSlider');
+  const pEl = document.getElementById('calcPriceSlider');
+  setRangeFill(vEl); setRangeFill(pEl);
+  const visitsPerWeek = Number(vEl.value);
+  const avgPrice = Number(pEl.value);
+  const weeklySpend = visitsPerWeek * avgPrice;
+  const monthlyVisits = +(visitsPerWeek * 4.3).toFixed(1);
+  const regularSpend = Math.round(visitsPerWeek * 4.3 * avgPrice);
+  const netSave = regularSpend - PASS_FEE;
+
+  document.getElementById('calcDaysVal').textContent = `주 ${visitsPerWeek}회 · 월 ${monthlyVisits}회`;
+  document.getElementById('calcPriceVal').textContent = `${avgPrice.toLocaleString()} MNT`;
+  document.getElementById('calcWeeklySpend').textContent = `${weeklySpend.toLocaleString()} MNT`;
+  document.getElementById('calcRegularSpend').textContent = `${regularSpend.toLocaleString()} MNT`;
+  const saveEl = document.getElementById('calcNetSave');
+  saveEl.textContent = `${netSave >= 0 ? '+' : '−'}${Math.abs(netSave).toLocaleString()} MNT`;
+  saveEl.className = 'stat-num text-3xl sm:text-4xl ' + (netSave >= 0 ? 'text-steppeGold' : 'text-seabuckthorn');
+  document.getElementById('calcBreakEvenText').textContent = `손익분기점: 월 ${(PASS_FEE / avgPrice).toFixed(1)}회 (주 약 ${(PASS_FEE / (avgPrice * 4.3)).toFixed(1)}회) 이상 방문 시 구독 이득 발생`;
+}
+
+/* 원클릭 즉시 해지: 확인 모달·설득 단계 없음, 실측 처리 시간·잔여일 계산 */
+function renderSubAction(active, elapsedSec) {
+  const badge = document.getElementById('subStatusBadge');
+  const endStr = '2026-12-31';
+  if (active) {
+    badge.textContent = '구독 이용 중';
+    badge.className = 'chip bg-sageLeaf/15 text-sageLeaf';
+    document.getElementById('subActionArea').innerHTML = `
+      <button onpointerdown="cancelPressStart=performance.now()" onclick="cancelNow()" class="w-full py-3.5 rounded-xl bg-[#FDF6F4] hover:bg-seabuckthorn hover:text-white text-seabuckthorn border border-seabuckthorn/40 text-xs font-bold transition">구독 즉시 해지하기 · 위약금 0 MNT</button>
+      <p class="mt-2 text-[11px] text-pineMuted">해지해도 ${endStr}까지 이용할 수 있으며, 다음 결제(120,000 MNT)는 진행되지 않습니다.</p>`;
+  } else {
+    const remain = Math.max(0, Math.ceil((SUB_END - new Date()) / 86400000));
+    badge.textContent = `해지 완료 · 잔여 ${remain}일`;
+    badge.className = 'chip bg-steppeGold/20 text-[#8F631E]';
+    document.getElementById('subActionArea').innerHTML = `
+      <div class="p-4 rounded-xl bg-sageTint border border-sageBorder text-xs text-sageLeaf font-semibold flex items-center justify-between gap-2">
+        <span>✓ ${elapsedSec}초 만에 해지 완료 · 위약금 0 MNT · ${endStr}까지 이용 가능</span>
+        <button onclick="renderSubAction(true)" class="underline text-pineInk shrink-0">원클릭 재가입</button>
+      </div>`;
+  }
+}
+function cancelNow() {
+  const sec = cancelPressStart ? Math.max(0.1, (performance.now() - cancelPressStart) / 1000).toFixed(1) : '0.1';
+  cancelPressStart = 0;
+  renderSubAction(false, sec);
+  showToast('구독이 즉시 해지되었습니다. 남은 기간은 그대로 이용 가능합니다.');
+}
+
+function printSummaryReport() {
+  document.getElementById('reportSheet').innerHTML = document.getElementById('printReport').innerHTML;
+  const m = document.getElementById('reportModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+  document.body.style.overflow = 'hidden';
+}
+function closeReportModal() {
+  const m = document.getElementById('reportModal');
+  exitPrintView(); document.getElementById('reportCopyBox').classList.add('hidden');
+  if (m.classList.contains('hidden')) return;
+  m.classList.add('hidden'); m.classList.remove('flex');
+  document.body.style.overflow = '';
+}
+function reportStandaloneHtml() {
+  const style = `body{margin:0;background:#F4F7F5;font-family:Pretendard,'Noto Sans KR','Malgun Gothic',sans-serif}
+.report-sheet{max-width:794px;margin:24px auto;background:#fff;color:#11221C;font-size:11.5px;line-height:1.6;padding:34px 38px;border:1px solid #DCE3DF}
+h1{font-size:20px;margin:0 0 4px}h2{font-size:13px;color:#2E6F56;margin:14px 0 6px;border-bottom:1px solid #DCE3DF;padding-bottom:3px}
+table{width:100%;border-collapse:collapse;margin:4px 0}th,td{border:1px solid #DCE3DF;padding:4px 6px;text-align:left;vertical-align:top}th{background:#EBF1EE}
+@media print{body{background:#fff}.report-sheet{margin:0;border:0;padding:0}@page{size:A4;margin:12mm}}`;
+  return `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>노마드빈 UB 요약 보고서</title><style>${style}</style></head><body><div class="report-sheet">${document.getElementById('printReport').innerHTML}</div></body></html>`;
+}
+function reportPlainText() {
+  const src = document.getElementById('printReport'), lines = [];
+  src.childNodes.forEach(n => {
+    if (n.nodeType !== 1) return;
+    if (n.tagName === 'TABLE') {
+      n.querySelectorAll('tr').forEach(tr => lines.push([...tr.children].map(td => td.textContent.trim()).join(' | ')));
+    } else if (n.tagName === 'H1') { lines.push(n.textContent.trim(), '='.repeat(40)); }
+    else if (n.tagName === 'H2') { lines.push('', '■ ' + n.textContent.trim()); }
+    else lines.push(n.textContent.trim().replace(/\s+/g, ' '));
+  });
+  return lines.join('\r\n');
+}
+const IN_FRAME = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+function copyText(text) {
+  const done = ok => showToast(ok ? '복사 완료 — 메모장·편집기에 붙여넣어 저장하세요.' : '자동 복사가 막혔습니다. 영역을 선택해 Ctrl+C로 복사하세요.');
+  const legacy = () => {
+    const ta = document.getElementById('reportCopyArea'); ta.focus(); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    done(ok);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(() => done(true)).catch(legacy);
+  else legacy();
+}
+function showCopyBox(type, reason) {
+  const text = type === 'html' ? reportStandaloneHtml() : reportPlainText();
+  document.getElementById('reportCopyTitle').textContent = type === 'html' ? '📋 복사 가능한 보고서 HTML 코드' : '📋 복사 가능한 보고서 텍스트';
+  document.getElementById('reportCopyHint').innerHTML = reason + (type === 'html'
+    ? ' 복사한 코드를 메모장에 붙여넣고 <strong>nomadbean_ub_summary_report.html</strong>로 저장하면 됩니다(인코딩 UTF-8).'
+    : ' 복사한 내용을 메모장에 붙여넣고 <strong>.txt</strong>로 저장하면 됩니다.');
+  const ta = document.getElementById('reportCopyArea'); ta.value = text;
+  document.getElementById('reportCopyBox').classList.remove('hidden');
+  ta.scrollTop = 0;
+  copyText(text);
+}
+let lastCopyType = 'txt';
+function copyReportArea() { copyText(document.getElementById('reportCopyArea').value); }
+function downloadReport(type) {
+  lastCopyType = type;
+  let ok = false;
+  try {
+    const content = type === 'html' ? reportStandaloneHtml() : '\uFEFF' + reportPlainText();
+    const blob = new Blob([content], { type: type === 'html' ? 'text/html;charset=utf-8' : 'text/plain;charset=utf-8' });
+    if (window.navigator.msSaveOrOpenBlob) { window.navigator.msSaveOrOpenBlob(blob, `nomadbean_ub_summary_report.${type}`); ok = true; }
+    else {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = `nomadbean_ub_summary_report.${type}`; a.rel = 'noopener';
+      ok = 'download' in a;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+  } catch (e) { ok = false; }
+  // 미리보기(iframe/sandbox)에서는 다운로드 차단 여부를 스크립트로 알 수 없으므로 복사 영역을 함께 펼침
+  if (!ok) showCopyBox(type, '⚠️ 이 환경에서는 파일 다운로드가 차단되었습니다.');
+  else if (IN_FRAME) showCopyBox(type, 'ℹ️ 미리보기 창에서는 다운로드가 막힐 수 있어 복사본도 함께 준비했습니다(클립보드에 복사됨).');
+  else showToast(`요약 보고서 .${type} 파일 다운로드를 시작했습니다.`);
+}
+function enterPrintView(msg) {
+  const m = document.getElementById('reportModal');
+  m.classList.add('print-view');
+  const notice = document.getElementById('printNotice');
+  notice.innerHTML = msg; notice.style.color = '#D95D39';
+}
+function exitPrintView() { document.getElementById('reportModal').classList.remove('print-view'); }
+function tryPopupPrint() {
+  try {
+    const w = window.open('', '_blank');
+    if (!w) return false;
+    w.document.open(); w.document.write(reportStandaloneHtml().replace('</body>', '<script>window.onload=function(){setTimeout(function(){window.print();},300);}<\/script></body>')); w.document.close();
+    return true;
+  } catch (e) { return false; }
+}
+function doPrintReport() {
+  let started = false;
+  const onBefore = () => { started = true; };
+  window.addEventListener('beforeprint', onBefore, { once: true });
+  const t0 = Date.now();
+  try { window.print(); } catch (e) {}
+  // 인쇄 대화상자는 스크립트를 멈추므로, 경과 시간이 짧고 beforeprint도 없으면 차단으로 판단
+  setTimeout(() => {
+    window.removeEventListener('beforeprint', onBefore);
+    if (started || Date.now() - t0 > 1500) { showToast('인쇄 창에서 대상을 "PDF로 저장"으로 고르면 PDF가 됩니다.'); return; }
+    if (tryPopupPrint()) {
+      enterPrintView('ℹ️ 미리보기 창에서 인쇄가 막혀 <strong>새 창에서 보고서 전용 인쇄</strong>를 열었습니다. 새 창도 막혔다면 아래 인쇄용 뷰를 확인한 뒤 <strong>.html 다운로드(또는 복사)</strong> → 파일 열기 → Ctrl+P(⌘+P) → PDF로 저장하세요.');
+    } else {
+      enterPrintView('⚠️ 이 미리보기 창에서는 인쇄와 새 창이 모두 막혔습니다. 아래는 <strong>보고서 전용 인쇄용 뷰</strong>입니다. <strong>.html 다운로드</strong>를 누르면 파일 또는 복사본이 준비되며, 저장한 파일을 브라우저에서 열고 Ctrl+P(⌘+P) → PDF로 저장하세요.');
+      downloadReport('html');
+    }
+  }, 400);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeReportModal(); });
+
+function baseLayout() {
+  return { paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)', font: { family: 'Pretendard', color: '#11221C', size: 12 }, margin: { t: 40, r: 55, b: 50, l: 65 }, hoverlabel: { bgcolor: '#132A22', font: { color: '#FFFFFF', family: 'Pretendard' } } };
+}
+
+function initAllCharts() {
+  if (typeof Plotly === 'undefined') return;
+  const cfg = { displayModeBar: false, responsive: true };
+
+  // 시간대별 병목: 가정치 시나리오
+  const slots = ['08–12시 오전', '12–14시 점심피크', '14–17시 비피크', '17:30–19:30 퇴근피크', '19:30–23시 야간'];
+  Plotly.newPlot('chartHourlyBottleneck', [
+    { x: slots, y: [18, 26, 8, 22, 10], name: '방문 건수 (건, 가정치)', type: 'bar', marker: { color: ['#9FB5AB', '#D95D39', '#2E6F56', '#D95D39', '#132A22'] }, text: ['18건', '26건', '8건', '22건', '10건'], textposition: 'auto' },
+    { x: slots, y: [52, 85, 95, 58, 92], name: '평균 체류시간 (분, 가정치)', type: 'scatter', mode: 'lines+markers', yaxis: 'y2', line: { color: '#C9933B', width: 3, shape: 'spline' }, marker: { size: 9, color: '#C9933B', line: { color: '#FFFFFF', width: 2 } } }
+  ], { ...baseLayout(), bargap: 0.35, yaxis: { title: '방문 건수', gridcolor: '#E6ECE9', range: [0, 32], zeroline: false }, yaxis2: { title: '체류시간 (분)', overlaying: 'y', side: 'right', range: [0, 120], showgrid: false }, legend: { orientation: 'h', y: 1.15 } }, cfg);
+
+  // 날씨-매출 (확정 수치)
+  const wxX = ['일반 겨울 (−24°C 이상)', '혹한기 (−25°C 이하)'];
+  Plotly.newPlot('chartWeatherSales', [
+    { x: wxX, y: [648000, 1087000], name: '총매출 (MNT)', type: 'bar', width: 0.45, marker: { color: ['#9FB5AB', '#132A22'] }, text: ['648,000 MNT', '1,087,000 MNT (+67.7%)'], textposition: 'auto', hovertemplate: '%{x}: %{y:,} MNT<extra></extra>' },
+    { x: wxX, y: [16200, 24705], name: '평균 객단가 (MNT)', type: 'scatter', mode: 'lines+markers+text', yaxis: 'y2', line: { color: '#D95D39', width: 3 }, marker: { size: 11, color: '#D95D39', line: { color: '#FFFFFF', width: 2 } }, text: ['16,200 MNT', '24,705 MNT (+52.5%)'], textposition: 'top center', textfont: { color: '#D95D39' }, hovertemplate: '%{x}: %{y:,} MNT<extra></extra>' }
+  ], { ...baseLayout(), yaxis: { title: '총매출 (MNT)', tickformat: ',', gridcolor: '#E6ECE9', range: [0, 1250000], zeroline: false }, yaxis2: { title: '객단가 (MNT)', tickformat: ',', overlaying: 'y', side: 'right', range: [0, 32000], showgrid: false }, legend: { orientation: 'h', y: 1.15 } }, cfg);
+
+  // ABC 파레토 (확정 수치 · 기준선 70% / 90%)
+  const menus = ['차차르간 차', '허니케이크', '아메리카노', '크루아상', '카페라떼', '카푸치노', '아이스 스무디', '콜드 레모네이드'];
+  const revenues = [480000, 350000, 333000, 240000, 132000, 110000, 64000, 26000];
+  const grades = ['A', 'A', 'A', 'A', 'B', 'B', 'C', 'C'];
+  const gColor = { A: '#2E6F56', B: '#C9933B', C: '#D95D39' };
+  Plotly.newPlot('chartAbcPareto', [
+    { x: menus, y: revenues, name: '메뉴별 매출 (MNT)', type: 'bar', marker: { color: grades.map(g => gColor[g]) }, text: revenues.map((v, i) => `${grades[i]} · ${v.toLocaleString()}`), textposition: 'auto', hovertemplate: '%{x}: %{y:,} MNT<extra></extra>' },
+    { x: menus, y: [27.7, 47.8, 67.0, 80.9, 88.5, 94.8, 98.5, 100.0], name: '누적 비중 (%)', type: 'scatter', mode: 'lines+markers', yaxis: 'y2', line: { color: '#132A22', width: 3 }, marker: { size: 8, color: '#132A22', line: { color: '#FFFFFF', width: 2 } } }
+  ], { ...baseLayout(), bargap: 0.3, yaxis: { title: '매출액 (MNT)', tickformat: ',', gridcolor: '#E6ECE9', zeroline: false }, yaxis2: { title: '누적 비중 (%)', overlaying: 'y', side: 'right', range: [0, 110], showgrid: false }, legend: { orientation: 'h', y: 1.15 },
+    shapes: [70, 90].map(v => ({ type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y2', y0: v, y1: v, line: { color: '#C9933B', width: 1.5, dash: 'dot' } })),
+    annotations: [
+      { xref: 'paper', x: 0.01, yref: 'y2', y: 70, text: 'A 기준 70%', showarrow: false, xanchor: 'left', yshift: 9, font: { size: 10, color: '#8F631E' } },
+      { xref: 'paper', x: 0.01, yref: 'y2', y: 90, text: 'B 기준 90%', showarrow: false, xanchor: 'left', yshift: 9, font: { size: 10, color: '#8F631E' } }
+    ] }, cfg);
+
+  // 동시구매 상위 6쌍 (ub_cafe_network.csv 실제 값)
+  Plotly.newPlot('chartNetworkBundles', [{
+    y: ['차차르간 차 + 초코 머핀', '차차르간 차 + 아메리카노', '아메리카노 + 크루아상', '차차르간 차 + 허니케이크', '아메리카노 + 허니케이크', '차차르간 차 + 크루아상'],
+    x: [64, 76, 88, 97, 118, 142], type: 'bar', orientation: 'h',
+    marker: { color: ['#C8D5CF', '#C8D5CF', '#C8D5CF', '#D95D39', '#C9933B', '#2E6F56'] },
+    text: ['64회', '76회', '88회', '97회 · 3위', '118회 · 2위', '142회 · 1위'], textposition: 'auto'
+  }], { ...baseLayout(), margin: { t: 15, r: 30, b: 40, l: 170 }, bargap: 0.3, xaxis: { title: '동시구매 횟수 (회) · 30쌍 총 1,161회', gridcolor: '#E6ECE9', range: [0, 160], zeroline: false } }, cfg);
+}
+
+function resizeVisibleCharts() {
+  if (typeof Plotly === 'undefined') return;
+  ['chartHourlyBottleneck', 'chartWeatherSales', 'chartAbcPareto', 'chartNetworkBundles', 'chartSimulatorLive'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.offsetParent !== null) Plotly.Plots.resize(el);
+  });
+}
+
+function showToast(msg) {
+  const banner = document.getElementById('toastBanner');
+  document.getElementById('toastMessage').textContent = msg;
+  banner.classList.remove('hidden');
+  banner.classList.add('flex');
+  clearTimeout(window.__toastT);
+  window.__toastT = setTimeout(() => { banner.classList.add('hidden'); banner.classList.remove('flex'); }, 2800);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  renderSidebar();
+  styleDistrictButtons();
+  styleFilterButtons();
+  renderAppCafesAndMarkers();
+  updateSavingsCalc();
+  initAllCharts();
+  setSimBudget(2500000);
+  renderSubAction(true);
+  openSubPage('0-1');
+});
+
+window.addEventListener('resize', () => {
+  resizeVisibleCharts();
+});
+</script>
+<div id="cafeInfoModal" class="fixed inset-0 z-[1000] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="cafeInfoTitle">
+  <div class="absolute inset-0 bg-[#11221C]/55" onclick="closeCafeInfo()"></div>
+  <div id="cafeInfoBody" class="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-sageBorder shadow-2xl p-6"></div>
+</div>
+</body>
+</html>
